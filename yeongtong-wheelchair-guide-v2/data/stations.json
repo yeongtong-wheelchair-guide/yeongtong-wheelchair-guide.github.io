@@ -84,34 +84,6 @@
     "photoNote": "제공된 Pages 자료의 표 미리보기와 대조해 연결한 사진"
   },
   {
-    "id": "yeongtong-18",
-    "name": "광교호수공원",
-    "address": "경기도 수원시 영통구 광교호수로 129",
-    "lat": 37.28091792,
-    "lon": 127.0658564,
-    "installation": "자작나무쉼터 인근 자전거보관소",
-    "weekday": {
-      "start": "00:00",
-      "end": "23:59"
-    },
-    "saturday": {
-      "start": "00:00",
-      "end": "23:59"
-    },
-    "holiday": {
-      "start": "00:00",
-      "end": "23:59"
-    },
-    "simultaneousUse": 2,
-    "air": "Y",
-    "phoneCharging": "Y",
-    "manager": "경기도 수원시청",
-    "phone": "031-5191-2207",
-    "dataDate": "2026-08-01",
-    "photo": null,
-    "photoNote": null
-  },
-  {
     "id": "yeongtong-01",
     "name": "영통구보건소",
     "address": "경기도 수원시 영통구 영통로 396(영통동)",
