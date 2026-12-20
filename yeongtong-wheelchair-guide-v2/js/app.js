@@ -200,7 +200,7 @@ async function showRoute(s){
   routeDestination=s;
   lastRouteAt=Date.now();
   const origin={...current};
-  el("route-box").hidden=false;
+  el("route-toggle").disabled=false;
   el("route-title").textContent=`${s.name}까지 경로`;
   el("route-info").textContent="경로 계산 중...";
   el("instructions").innerHTML="";
