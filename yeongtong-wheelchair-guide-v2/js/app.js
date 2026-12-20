@@ -272,8 +272,8 @@ async function start(){
    const isOpening=box.hidden;
    box.hidden=!isOpening;
    el("route-toggle").textContent=isOpening
-     ? "상세 경로 접기 ▲"
-     : "상세 경로 열기 ▼";
+     ? '<span>상세 경로 접기</span><span class="route-arrow">▲</span>'
+     : '<span>상세 경로 열기</span><span class="route-arrow">▼</span>';
    el("route-toggle").setAttribute(
      "aria-expanded",
      String(isOpening)
