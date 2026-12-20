@@ -76,8 +76,11 @@ function render(){
    <p class="meta">${esc(s.address)}</p>
    <p class="meta">평일 ${hoursText(s.weekday)} · 토요일 ${hoursText(s.saturday)} · 공휴일 ${hoursText(s.holiday)}</p>
    <p class="meta">동시 충전 ${s.simultaneousUse??"정보 없음"}대 · 문의 ${esc(s.phone||"정보 없음")}</p>
-   <div class="distance">${dist}</div>
-   <div class="actions"><button data-action="map" data-id="${s.id}" ${valid(s)?"":"disabled"}>지도에서 보기</button><button class="route" data-action="route" data-id="${s.id}" ${current&&valid(s)?"":"disabled"}>경로 안내</button></div>
+   <div class="distance">${dist}</div>   
+   <div class="actions">
+    <button data-action="map" data-id="${s.id}" ${valid(s)?"":"disabled"}>지도에서 보기</button>
+    <button class="route" data-action="route" data-id="${s.id}" ${valid(s)?"":"disabled"}>경로 안내</button>
+   </div>
   </div></article>`;
  }).join("");
 }
@@ -280,6 +283,10 @@ async function start(){
    focusStation(s);
  }
  if(b.dataset.action==="route"&&valid(s)){
+   if(!current){
+     alert("먼저 현재 위치 찾기를 눌러주세요.");
+     return;
+   }
    focusStation(s);
    showRoute(s);
  }
