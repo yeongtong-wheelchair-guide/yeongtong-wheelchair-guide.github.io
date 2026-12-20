@@ -1,4 +1,4 @@
-<!doctype html>
+!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -20,6 +20,9 @@
     <button id="gps-btn" class="btn primary">현재 위치 찾기</button>
   </section>
 
+  <div id="map" aria-label="충전소 지도"></div>
+  <p class="attribution">© OpenStreetMap contributors</p>
+  
   <section class="route-panel">
     <button
       id="route-toggle"
@@ -43,7 +46,7 @@
       </p>
     </div>
   </section>
-  
+
   <aside class="notice">
     <strong>이동 경로 이용 전 확인해 주세요</strong>
     <p>경로는 OpenStreetMap 보행로 정보를 이용해 자동 계산한 참고 경로입니다. 실제 보도 턱, 경사, 계단, 공사, 출입 가능 여부를 모두 확인한 경로가 아니며 휠체어 통행 안전을 보장하지 않습니다.</p>
