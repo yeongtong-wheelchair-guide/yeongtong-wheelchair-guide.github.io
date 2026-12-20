@@ -284,7 +284,7 @@ async function start(){
  }
  if(b.dataset.action==="route"&&valid(s)){
    if(!current){
-     alert("먼저 현재 위치 찾기를 눌러주세요.");
+     alert("우선 상단의 [현재 위치 찾기] 버튼을 눌러주세요.");
      return;
    }
    focusStation(s);
