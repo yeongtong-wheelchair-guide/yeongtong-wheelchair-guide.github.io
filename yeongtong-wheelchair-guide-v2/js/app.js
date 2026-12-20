@@ -13,23 +13,28 @@ let isRouting=false;
 const el=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const valid=s=>Number.isFinite(s.lat)&&Number.isFinite(s.lon);
+
 function kmDistance(a,b){
  const R=6371000,rad=x=>x*Math.PI/180;
  const dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon),la=rad(a.lat),lb=rad(b.lat);
  const h=Math.sin(dLat/2)**2+Math.cos(la)*Math.cos(lb)*Math.sin(dLon/2)**2;
  return 2*R*Math.asin(Math.sqrt(h));
 }
+
 function distanceText(m){return m<1000?`${Math.round(m)}m (직선거리)`:`${(m/1000).toFixed(1)}km (직선거리)`;}
+
 function hoursText(obj){
  if(!obj||!obj.start||!obj.end)return "정보 없음";
  if(obj.start==="00:00"&&obj.end==="23:59")return "00:00~23:59";
  if(obj.start==="00:00"&&obj.end==="00:00")return "운영하지 않음/정보 확인 필요";
  return `${obj.start}~${obj.end}`;
 }
+
 function initMap(){
  map=L.map("map").setView(INITIAL_CENTER,13);
  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 }
+
 function focusStation(s){
   if(!valid(s)) return;
   const mapElement = el("map");
@@ -44,6 +49,7 @@ function focusStation(s){
     markers.get(s.id)?.openPopup();
   }, 600);
 }
+
 function addMarkers(){
  for(const s of stations){
   if(!valid(s))continue;
@@ -52,6 +58,7 @@ function addMarkers(){
   markers.set(s.id,marker);
  }
 }
+
 function render(){
  const mode=el("sort").value;
  let list=[...stations];
@@ -74,6 +81,7 @@ function render(){
   </div></article>`;
  }).join("");
 }
+
 function locate(){
   if(!navigator.geolocation){
     el("gps-status").textContent="이 브라우저는 위치 기능을 지원하지 않습니다.";
@@ -134,6 +142,7 @@ function locate(){
     maximumAge:3000
   });
 }
+
 function decodePolyline(str,precision=6){
  let i=0,lat=0,lon=0,out=[],factor=10**precision;
  while(i<str.length){
@@ -147,6 +156,7 @@ function decodePolyline(str,precision=6){
  }
  return out;
 }
+
 function distanceFromRoute(point){
   if(!routeLine) return Infinity;
   const points=routeLine.getLatLngs();
@@ -176,6 +186,7 @@ function distanceFromRoute(point){
   }
   return minDistance;
 }
+
 async function showRoute(s){
   if(!current){
     alert("먼저 현재 위치를 확인해 주세요.");
@@ -248,6 +259,7 @@ async function showRoute(s){
     isRouting=false;
   }
 }
+
 async function start(){
  initMap();
  el("gps-btn").addEventListener("click",locate);
@@ -277,4 +289,5 @@ async function start(){
   stations=await res.json();addMarkers();render();
  }catch(e){el("count").textContent=e.message;}
 }
+
 start();
