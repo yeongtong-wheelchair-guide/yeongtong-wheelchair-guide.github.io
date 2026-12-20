@@ -279,11 +279,6 @@ async function start(){
      String(isOpening)
    );
  });
- el("route-close").addEventListener("click",()=>{
-   el("route-box").hidden=true;
-   el("route-toggle").textContent="상세 경로 열기 ▼";
-   el("route-toggle").setAttribute("aria-expanded","false");
- });
  
  el("stations").addEventListener("click",e=>{
   const b=e.target.closest("button[data-action]");if(!b)return;
