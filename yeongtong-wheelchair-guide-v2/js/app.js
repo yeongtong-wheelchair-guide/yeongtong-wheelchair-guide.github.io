@@ -268,13 +268,7 @@ async function start(){
  el("gps-btn").addEventListener("click",locate);
  el("sort").addEventListener("change",render);
  el("route-close").addEventListener("click",()=>{
-  el("route-box").hidden=true;
-  if(routeLine){
-    map.removeLayer(routeLine);
-    routeLine=null;
-  }
-  routeDestination=null;
-  lastRouteOrigin=null;
+   el("route-box").hidden=true;
  });
  el("stations").addEventListener("click",e=>{
   const b=e.target.closest("button[data-action]");if(!b)return;
@@ -298,3 +292,8 @@ async function start(){
 }
 
 start();
+
+window.addEventListener("beforeunload", function (e) {
+  e.preventDefault();
+  e.returnValue = "";
+});
