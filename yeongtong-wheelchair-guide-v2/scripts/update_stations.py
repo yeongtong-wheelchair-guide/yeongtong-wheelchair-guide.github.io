@@ -16,7 +16,7 @@ API_KEY = os.environ.get("WHEELCHAIR_SECRET_KEY")
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_FILE = BASE_DIR / "data" / "stations.json"
-
+EXCLUDED_FILE = BASE_DIR / "data" / "excluded_stations.json"
 
 def request_api(page_no):
     """공공데이터 API 요청"""
@@ -38,7 +38,6 @@ def request_api(page_no):
     with urllib.request.urlopen(req, timeout=30) as response:
         return json.loads(response.read().decode("utf-8-sig"))
 
-
 def get_api_body(data):
     """API 응답 구조 확인"""
 
@@ -49,7 +48,6 @@ def get_api_body(data):
             current = current[key]
 
     return current
-
 
 def get_items(body):
     """충전소 목록 추출"""
@@ -72,7 +70,6 @@ def get_items(body):
         return items
 
     raise ValueError("충전소 목록을 읽을 수 없습니다.")
-
 
 def fetch_all_stations():
     """전국 충전소 데이터 전체 조회"""
@@ -127,7 +124,6 @@ def fetch_all_stations():
 
     return all_items
 
-
 def is_yeongtong(item):
     """경기도 수원시 영통구 데이터만 선택"""
 
@@ -147,6 +143,25 @@ def is_yeongtong(item):
         )
     )
 
+def load_excluded_stations():
+    """자동 업데이트에서 제외할 충전소 목록 읽기"""
+
+    with open(EXCLUDED_FILE, "r", encoding="utf-8") as f:
+        exclusions = json.load(f)
+
+    if not isinstance(exclusions, list):
+        raise ValueError("제외 목록 파일 형식이 올바르지 않습니다.")
+
+    excluded_pairs = set()
+
+    for station in exclusions:
+        name = str(station.get("name", "")).strip()
+        address = str(station.get("address", "")).strip()
+
+        if name and address:
+            excluded_pairs.add((name, address))
+
+    return excluded_pairs
 
 def make_key(name, address, installation):
     """시설을 식별하는 고유 키"""
@@ -156,7 +171,6 @@ def make_key(name, address, installation):
     return hashlib.sha1(
         text.encode("utf-8")
     ).hexdigest()[:12]
-
 
 def convert_station(item, old_station=None):
     """API 데이터를 기존 웹앱 형식으로 변환"""
@@ -232,7 +246,6 @@ def convert_station(item, old_station=None):
 
     return station
 
-
 def main():
     print("전동휠체어 충전소 자동 업데이트 시작")
 
@@ -265,28 +278,26 @@ def main():
             f"{len(filtered)}개. 기존 파일을 유지합니다."
         )
 
-    new_data = []
-
+    excluded_pairs = load_excluded_stations()
+    
+    update_items = []
+    
     for item in filtered:
         name = str(item.get("fcltyNm", "")).strip()
-
+    
         address = (
             str(item.get("rdnmadr", "")).strip()
             or str(item.get("lnmadr", "")).strip()
         )
-
-        installation = str(
-            item.get("instlLcDesc", "")
-        ).strip()
-
-        key = make_key(name, address, installation)
-
-        previous = old_map.get(key, [])
-        old_station = previous.pop(0) if previous else None
-
-        new_data.append(
-            convert_station(item, old_station)
-        )
+    
+        if (name, address) not in excluded_pairs:
+            update_items.append(item)
+    
+    print(f"자동 제외된 충전소: {len(filtered) - len(update_items)}개")
+    
+    new_data = []
+    
+    for item in update_items:
 
     # 기존 파일을 마지막까지 보존하고 새 파일로 교체
     temp_file = DATA_FILE.with_suffix(".tmp")
@@ -303,7 +314,6 @@ def main():
 
     print("자동 업데이트 완료")
     print(f"영통구 충전소: {len(new_data)}개")
-
 
 if __name__ == "__main__":
     main()
