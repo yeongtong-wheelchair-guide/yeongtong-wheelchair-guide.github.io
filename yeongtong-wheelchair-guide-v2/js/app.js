@@ -267,9 +267,24 @@ async function start(){
  initMap();
  el("gps-btn").addEventListener("click",locate);
  el("sort").addEventListener("change",render);
+ el("route-toggle").addEventListener("click",()=>{
+   const box=el("route-box");
+   const isOpening=box.hidden;
+   box.hidden=!isOpening;
+   el("route-toggle").textContent=isOpening
+     ? "상세 경로 접기 ▲"
+     : "상세 경로 열기 ▼";
+   el("route-toggle").setAttribute(
+     "aria-expanded",
+     String(isOpening)
+   );
+ });
  el("route-close").addEventListener("click",()=>{
    el("route-box").hidden=true;
+   el("route-toggle").textContent="상세 경로 열기 ▼";
+   el("route-toggle").setAttribute("aria-expanded","false");
  });
+ 
  el("stations").addEventListener("click",e=>{
   const b=e.target.closest("button[data-action]");if(!b)return;
   const s=stations.find(x=>x.id===b.dataset.id);if(!s)return;
