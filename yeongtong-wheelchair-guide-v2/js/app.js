@@ -271,7 +271,7 @@ async function start(){
    const box=el("route-box");
    const isOpening=box.hidden;
    box.hidden=!isOpening;
-   el("route-toggle").textContent=isOpening
+   el("route-toggle").innerHTML=isOpening
      ? '<span>상세 경로 접기</span><span class="route-arrow">▲</span>'
      : '<span>상세 경로 열기</span><span class="route-arrow">▼</span>';
    el("route-toggle").setAttribute(
