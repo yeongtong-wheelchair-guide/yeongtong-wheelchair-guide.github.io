@@ -9,6 +9,7 @@ let routeDestination=null;
 let lastRouteOrigin=null;
 let lastRouteAt=0;
 let isRouting=false;
+let headingStarted = false;
 
 const el=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -117,7 +118,53 @@ function render(){
  }).join("");
 }
 
+function startDeviceHeading(){
+  if(headingStarted) return;
+  if(!window.DeviceOrientationEvent){
+    console.log("방향 센서를 지원하지 않는 기기입니다.");
+    return;
+  }
+  function handleOrientation(event){
+    let heading = null;
+    if(Number.isFinite(event.webkitCompassHeading)){
+      heading = event.webkitCompassHeading;
+    }
+    else if(event.absolute && Number.isFinite(event.alpha)){
+      heading = (360 - event.alpha) % 360;
+    }
+    if(heading === null) return;
+    const arrow = document.querySelector(".user-heading-arrow");
+    if(!arrow) return;
+    arrow.style.transform = `rotate(${heading}deg)`;
+    arrow.style.opacity = "1";
+  }
+  function registerSensor(){
+    window.addEventListener(
+      "deviceorientation",
+      handleOrientation,
+      true
+    );
+    headingStarted = true;
+  }
+  if(typeof DeviceOrientationEvent.requestPermission === "function"){
+    DeviceOrientationEvent.requestPermission(true)
+      .then(permission => {
+        if(permission === "granted"){
+          registerSensor();
+        }else{
+          console.log("방향 센서 권한이 거부되었습니다.");
+        }
+      })
+      .catch(error => {
+        console.log("방향 센서 오류:", error);
+      });
+  }else{
+    registerSensor();
+  }
+}
+
 function locate(){
+  startDeviceHeading();
   if(!navigator.geolocation){
     el("gps-status").textContent="이 브라우저는 위치 기능을 지원하지 않습니다.";
     return;
@@ -138,9 +185,14 @@ function locate(){
       currentMarker=L.marker(latlng,{
         icon:L.divIcon({
           className:"",
-          html:'<div class="user-marker"></div>',
-          iconSize:[18,18],
-          iconAnchor:[9,9]
+          html:`
+            <div class="user-marker-wrap">
+              <div class="user-heading-arrow"></div>
+              <div class="user-marker"></div>
+            </div>
+          `,
+          iconSize:[40,40],
+          iconAnchor:[20,20]
         })
       }).addTo(map).bindPopup("현재 위치");
     }else{
