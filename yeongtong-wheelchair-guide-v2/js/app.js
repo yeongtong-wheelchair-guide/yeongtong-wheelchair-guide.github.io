@@ -31,8 +31,40 @@ function hoursText(obj){
 }
 
 function initMap(){
- map=L.map("map").setView(INITIAL_CENTER,13);
- L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  map=L.map("map").setView(INITIAL_CENTER,13);
+  L.tileLayer(
+    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+      maxZoom:19,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }
+  ).addTo(map);
+  const locationControl=L.control({position:"topright"});
+  locationControl.onAdd=function(){
+    const button=L.DomUtil.create(
+      "button",
+      "map-location-btn"
+    );
+    button.type="button";
+    button.title="내 현재 위치로 이동";
+    button.setAttribute("aria-label","내 현재 위치로 이동");
+    button.innerHTML="⌖";
+    L.DomEvent.disableClickPropagation(button);
+    L.DomEvent.on(button,"click",function(){
+      if(!current){
+        el("gps-status").textContent=
+          "먼저 현재 위치 찾기를 눌러주세요.";
+        return;
+      }
+      map.setView(
+        [current.lat,current.lon],
+        Math.max(map.getZoom(),16),
+        {animate:true}
+      );
+    });
+    return button;
+  };
+  locationControl.addTo(map);
 }
 
 function focusStation(s){
@@ -117,9 +149,6 @@ function locate(){
     el("gps-status").textContent=
       `실시간 위치 추적 중 · 정확도 약 ${Math.round(pos.coords.accuracy)}m`;
     render();
-    if(routeDestination && !map.getBounds().pad(-0.2).contains(latlng)){
-      map.panTo(latlng,{animate:true,duration:0.4});
-    }
     if(routeDestination && routeLine && !isRouting &&
        pos.coords.accuracy<=35){
       const moved=lastRouteOrigin
