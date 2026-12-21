@@ -277,6 +277,9 @@ async function showRoute(s){
     return;
   }
   if(isRouting) return;
+  const hasExistingRoute = !!routeLine;
+  const savedZoom = map.getZoom();
+  const savedCenter = map.getCenter();
   isRouting=true;
   routeDestination=s;
   lastRouteAt=Date.now();
@@ -323,9 +326,15 @@ async function showRoute(s){
       opacity:.88
     }).addTo(map);
     lastRouteOrigin=origin;
-    map.fitBounds(routeLine.getBounds(),{
-      padding:[25,25]
-    });
+    if(!hasExistingRoute){
+      map.fitBounds(routeLine.getBounds(),{
+        padding:[25,25]
+      });
+    }else{
+      map.setView(savedCenter,savedZoom,{
+        animate:false
+      });
+    }
     const dist=trip.summary?.length;
     const mins=Math.round((trip.summary?.time||0)/60);
     el("route-info").textContent=
