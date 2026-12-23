@@ -1,7 +1,7 @@
 
 /* =========================================
    YEONGTONG MOBILITY
-   Modern Mobility Interface
+   Clean Modern Mobility UI
 ========================================= */
 
 * {
@@ -9,38 +9,33 @@
 }
 
 :root {
-  --green: #145b43;
-  --green-dark: #104b38;
+  --green: #126047;
+  --green-dark: #0c4936;
   --green-deep: #0b382a;
-  --green-soft: #eaf3ed;
-  --green-pale: #f3f7f3;
-
-  --ink: #17251e;
+  --green-soft: #eaf4ee;
+  --ink: #182820;
   --muted: #718078;
-  --line: #e3eae5;
-
-  --background: #f5f7f5;
+  --line: #e4ebe6;
+  --background: #f4f7f5;
   --white: #ffffff;
-
   --blue: #1769d2;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 15px;
 }
 
 body {
   margin: 0;
   background: var(--background);
   color: var(--ink);
-
   font-family:
     Pretendard,
     "Apple SD Gothic Neo",
     "Noto Sans KR",
     system-ui,
     sans-serif;
-
   line-height: 1.6;
   letter-spacing: -0.035em;
 }
@@ -55,6 +50,17 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #e4aa36;
+  outline-offset: 3px;
+}
+
 /* =========================================
    HEADER
 ========================================= */
@@ -62,19 +68,15 @@ button {
 .header {
   background: var(--green-dark);
   color: white;
-
-  padding: 17px 20px;
-
+  padding: 13px 20px;
   position: relative;
   z-index: 500;
-
-  box-shadow: 0 4px 15px rgba(11, 56, 42, 0.12);
 }
 
 .header-inner {
-  width: min(100%, 780px);
+  width: min(100% - 40px, 1040px);
+  min-height: 54px;
   margin: auto;
-
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -88,21 +90,18 @@ button {
 }
 
 .logo {
-  width: 49px;
-  height: 49px;
-
+  width: 43px;
+  height: 43px;
   display: grid;
   place-items: center;
-
-  border-radius: 15px;
+  border-radius: 13px;
   background: rgba(255,255,255,0.12);
-
-  font-size: 27px;
+  font-size: 25px;
 }
 
 .header h1 {
   margin: 0;
-  font-size: 21px;
+  font-size: 19px;
   font-weight: 850;
   line-height: 1.25;
 }
@@ -126,9 +125,9 @@ button {
 ========================================= */
 
 main {
-  width: min(100%, 780px);
+  width: min(100% - 40px, 1040px);
   margin: auto;
-  padding: 0 17px 40px;
+  padding: 0 0 40px;
 }
 
 /* =========================================
@@ -136,26 +135,16 @@ main {
 ========================================= */
 
 .hero {
-  margin: 0 -17px 18px;
-  padding: 32px 23px 34px;
-
-  background:
-    linear-gradient(
-      135deg,
-      #104b38,
-      #17694b
-    );
-
+  margin: 22px 0 16px;
+  padding: 25px 30px;
+  border-radius: 20px;
+  background: linear-gradient(115deg, #0c4936, #197252);
   color: white;
-
-  border-radius: 0 0 25px 25px;
 }
 
 .hero-eyebrow {
-  margin: 0 0 14px;
-
-  color: #c1dfce;
-
+  margin: 0 0 8px;
+  color: #c4e2d1;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.15em;
@@ -163,21 +152,18 @@ main {
 
 .hero h2 {
   margin: 0;
-
-  font-size: clamp(27px, 6vw, 35px);
+  color: white;
+  font-size: clamp(24px, 4vw, 32px);
   font-weight: 850;
-
   line-height: 1.35;
   letter-spacing: -0.065em;
 }
 
 .hero-description {
-  margin: 13px 0 0;
-
+  margin: 8px 0 0;
+  color: #e0eee5;
   font-size: 14px;
   line-height: 1.75;
-
-  color: #d7e9df;
 }
 
 /* =========================================
@@ -185,60 +171,51 @@ main {
 ========================================= */
 
 .locbar {
-  padding: 17px;
-
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 19px;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 13px;
-
-  box-shadow: 0 5px 18px rgba(24, 50, 36, 0.045);
-
   margin-bottom: 28px;
+  padding: 14px 19px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: 0 2px 9px rgba(20,50,35,.035);
 }
 
 .location-content {
   display: flex;
   align-items: center;
   gap: 12px;
-
   min-width: 0;
 }
 
 .location-icon {
-  width: 45px;
-  height: 45px;
-
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
-
-  border-radius: 14px;
-  background: #eaf2ff;
-
-  color: var(--blue);
   flex-shrink: 0;
+  border-radius: 12px;
+  background: #eaf2ff;
+  color: var(--blue);
 }
 
 .location-icon span {
-  font-size: 29px;
+  font-size: 27px;
   line-height: 1;
 }
 
 .locbar h2 {
-  font-size: 15px;
-  font-weight: 800;
   margin: 0;
+  font-size: 14px;
+  font-weight: 800;
 }
 
 .locbar p {
-  font-size: 12px;
-  color: var(--muted);
-
   margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -247,23 +224,19 @@ main {
 ========================================= */
 
 .btn {
+  min-height: 43px;
+  padding: 10px 15px;
   border: none;
-  border-radius: 12px;
-
-  min-height: 47px;
-  padding: 12px 15px;
-
+  border-radius: 10px;
   font-size: 13px;
   font-weight: 800;
-
-  transition: 0.2s ease;
+  transition: background .2s ease, transform .2s ease;
 }
 
 .primary {
   background: var(--green);
   color: white;
-
-  box-shadow: 0 4px 10px rgba(20, 91, 67, 0.17);
+  box-shadow: 0 4px 10px rgba(20,91,67,.17);
 }
 
 .primary:hover {
@@ -271,18 +244,7 @@ main {
 }
 
 .btn:active {
-  transform: scale(0.97);
-}
-
-button:disabled {
-  opacity: 0.48;
-  cursor: not-allowed;
-}
-
-button:focus-visible,
-select:focus-visible {
-  outline: 3px solid #e4aa36;
-  outline-offset: 3px;
+  transform: scale(.97);
 }
 
 /* =========================================
@@ -294,17 +256,14 @@ select:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .section-head h2 {
   margin: 0;
-
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 850;
-
-  letter-spacing: -0.055em;
+  letter-spacing: -.055em;
 }
 
 .section-head h2 span {
@@ -314,19 +273,17 @@ select:focus-visible {
 }
 
 .section-head > div > p:not(.section-eyebrow) {
+  margin: 5px 0 0;
   color: var(--muted);
   font-size: 12px;
-  margin: 5px 0 0;
 }
 
 .section-eyebrow {
   margin: 0 0 5px;
-
   color: #7d9a87;
-
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 850;
-  letter-spacing: 0.15em;
+  letter-spacing: .15em;
 }
 
 .section-caption {
@@ -335,41 +292,46 @@ select:focus-visible {
   white-space: nowrap;
 }
 
+.section-head select {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 750;
+}
+
 /* =========================================
    MAP
 ========================================= */
 
 .map-section {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 #map {
-  height: 390px;
-
-  background: #e8eee9;
-
-  border-radius: 21px;
-  border: 1px solid #dce5de;
-
+  height: 430px;
   overflow: hidden;
-
-  box-shadow: 0 6px 20px rgba(23, 50, 35, 0.07);
+  background: #e8eee9;
+  border: 1px solid #dce5de;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(20,50,35,.06);
 }
 
 .attribution {
   margin: 5px 4px 0;
-
   color: var(--muted);
   font-size: 10px;
   text-align: right;
 }
 
 .leaflet-bar {
+  overflow: hidden;
   border: none !important;
   border-radius: 12px !important;
-  overflow: hidden;
-
-  box-shadow: 0 3px 12px rgba(0,0,0,0.16) !important;
+  box-shadow: 0 3px 12px rgba(0,0,0,.16) !important;
 }
 
 .leaflet-bar a {
@@ -377,26 +339,21 @@ select:focus-visible {
 }
 
 /* =========================================
-   LOCATION BUTTON ON MAP
+   MAP LOCATION BUTTON
 ========================================= */
 
 .map-location-btn {
   width: 46px;
   height: 46px;
-
   border: 1px solid #dce5de;
   border-radius: 13px;
-
   background: white;
   color: var(--blue);
-
   font-size: 30px;
   font-weight: 700;
   line-height: 1;
-
   cursor: pointer;
-
-  box-shadow: 0 3px 10px rgba(0,0,0,0.17);
+  box-shadow: 0 3px 10px rgba(0,0,0,.17);
 }
 
 .map-location-btn:active {
@@ -415,37 +372,27 @@ select:focus-visible {
 
 .user-heading-arrow {
   position: absolute;
-
+  top: 0;
+  left: 11px;
   width: 0;
   height: 0;
-
-  left: 11px;
-  top: 0;
-
   border-left: 9px solid transparent;
   border-right: 9px solid transparent;
   border-bottom: 19px solid #1769d2;
-
   transform-origin: 9px 20px;
-
   opacity: 0;
-
   filter: drop-shadow(0 1px 2px rgba(0,0,0,.35));
 }
 
 .user-marker {
   position: absolute;
-
-  left: 11px;
   top: 11px;
-
+  left: 11px;
   width: 18px;
   height: 18px;
-
   background: #1769d2;
   border: 4px solid white;
   border-radius: 50%;
-
   box-shadow: 0 0 0 2px #1769d2;
 }
 
@@ -454,28 +401,22 @@ select:focus-visible {
 ========================================= */
 
 .route-panel {
-  margin: 18px 0 22px;
+  margin: 14px 0 20px;
 }
 
 .route-toggle {
   width: 100%;
-  min-height: 68px;
-
+  min-height: 58px;
   padding: 12px 16px;
-
-  border: 1px solid var(--line);
-  border-radius: 17px;
-
-  background: white;
-  color: var(--ink);
-
   display: flex;
   justify-content: space-between;
   align-items: center;
-
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: white;
+  color: var(--ink);
   text-align: left;
-
-  box-shadow: 0 4px 15px rgba(23, 50, 35, 0.04);
+  box-shadow: none;
 }
 
 .route-toggle-content {
@@ -485,34 +426,27 @@ select:focus-visible {
 }
 
 .route-icon {
-  width: 40px;
-  height: 40px;
-
+  width: 35px;
+  height: 35px;
   display: grid;
   place-items: center;
-
+  border-radius: 10px;
   background: var(--green-soft);
   color: var(--green);
-
-  border-radius: 12px;
-
   font-size: 21px;
 }
 
 .route-toggle strong {
   display: block;
-
   font-size: 14px;
   font-weight: 850;
 }
 
 .route-toggle small {
   display: block;
-
   margin-top: 3px;
-
-  font-size: 11px;
   color: var(--muted);
+  font-size: 11px;
 }
 
 .route-arrow {
@@ -527,12 +461,10 @@ select:focus-visible {
 .route-panel .route-box {
   margin-top: 10px;
   padding: 18px;
-
   background: white;
   border: 1px solid #d6e4da;
   border-radius: 17px;
-
-  box-shadow: 0 4px 15px rgba(23, 50, 35, 0.04);
+  box-shadow: 0 4px 15px rgba(23,50,35,.04);
 }
 
 .route-head h2 {
@@ -540,9 +472,9 @@ select:focus-visible {
 }
 
 #route-info {
-  font-size: 14px;
-  color: var(--muted);
   margin: 12px 0;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 #instructions {
@@ -551,17 +483,15 @@ select:focus-visible {
 
 #instructions li {
   padding: 7px 0;
-  font-size: 14px;
   border-bottom: 1px solid #edf1ed;
+  font-size: 14px;
 }
 
 .warning {
   padding: 12px;
-
   background: #fff7e7;
   border: 1px solid #f0dfb5;
   border-radius: 12px;
-
   color: #70551e;
   font-size: 12px;
   line-height: 1.7;
@@ -572,13 +502,11 @@ select:focus-visible {
 ========================================= */
 
 .notice {
-  padding: 16px;
-
+  margin: 20px 0 28px;
+  padding: 14px 17px;
   background: #fff8e9;
   border: 1px solid #f0dfb7;
-  border-radius: 16px;
-
-  margin: 23px 0 32px;
+  border-radius: 13px;
 }
 
 .notice-heading {
@@ -590,29 +518,25 @@ select:focus-visible {
 .notice-heading > span {
   width: 22px;
   height: 22px;
-
   display: grid;
   place-items: center;
-
   border-radius: 50%;
   background: #f1dfb5;
-
   color: #70551e;
   font-size: 13px;
   font-weight: 900;
 }
 
 .notice-heading strong {
-  font-size: 13px;
   color: #60491b;
+  font-size: 13px;
 }
 
 .notice p {
   margin: 9px 0 0;
-
-  font-size: 12px;
   color: #705e36;
-  line-height: 1.7;
+  font-size: 12px;
+  line-height: 1.65;
 }
 
 /* =========================================
@@ -620,626 +544,28 @@ select:focus-visible {
 ========================================= */
 
 .station-section {
-  margin-top: 25px;
-}
-
-.section-head select {
-  min-height: 43px;
-
-  padding: 8px 12px;
-
-  border: 1px solid var(--line);
-  border-radius: 11px;
-
-  background: white;
-  color: var(--ink);
-
-  font-size: 12px;
-  font-weight: 750;
+  margin-top: 20px;
 }
 
 .cards {
   display: grid;
-  gap: 14px;
+  gap: 11px;
 }
 
 /* =========================================
    STATION CARD
 ========================================= */
 
-.card {
-  display: grid;
-
-  grid-template-columns: 120px minmax(0, 1fr);
-  gap: 15px;
-
-  padding: 14px;
-
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 19px;
-
-  box-shadow: 0 4px 15px rgba(23, 50, 35, 0.045);
-
-  transition: box-shadow 0.2s ease;
-}
-
-.card:hover {
-  box-shadow: 0 7px 20px rgba(23, 50, 35, 0.08);
-}
-
-.photo {
-  width: 120px;
-  height: 120px;
-
-  object-fit: cover;
-
-  border-radius: 14px;
-  background: #edf2ee;
-}
-
-.no-photo {
-  display: grid;
-  place-items: center;
-
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.card h3 {
-  margin: 1px 0 6px;
-
-  font-size: 16px;
-  font-weight: 850;
-  line-height: 1.4;
-}
-
-.meta {
-  margin: 3px 0;
-
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.55;
-}
-
-.distance {
-  display: inline-block;
-
-  margin-top: 6px;
-
-  color: var(--green);
-  font-size: 13px;
-  font-weight: 850;
-}
-
-/* =========================================
-   STATION ACTIONS
-========================================= */
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-
-  margin-top: 12px;
-}
-
-.actions button {
-  flex: 1;
-  min-width: 105px;
-  min-height: 44px;
-
-  padding: 8px 10px;
-
-  border: 1px solid #c8dbce;
-  border-radius: 11px;
-
-  background: #f0f6f1;
-  color: var(--green-dark);
-
-  font-size: 12px;
-  font-weight: 850;
-}
-
-.actions .route {
-  background: var(--green);
-  border-color: var(--green);
-  color: white;
-}
-
-.actions button:disabled {
-  opacity: 0.45;
-}
-
-/* =========================================
-   FOOTER
-========================================= */
-
-footer {
-  margin-top: 35px;
-  padding: 19px 2px 8px;
-
-  border-top: 1px solid var(--line);
-
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.8;
-}
-
-footer p {
-  margin: 4px 0;
-}
-
-/* =========================================
-   MOBILE
-========================================= */
-
-@media (max-width: 540px) {
-
-  .header {
-    padding: 15px 16px;
-  }
-
-  .header h1 {
-    font-size: 19px;
-  }
-
-  .header-tag {
-    font-size: 8px;
-  }
-
-  main {
-    padding: 0 13px 30px;
-  }
-
-  .hero {
-    margin-left: -13px;
-    margin-right: -13px;
-
-    padding: 28px 20px 30px;
-    border-radius: 0 0 23px 23px;
-  }
-
-  .hero h2 {
-    font-size: 29px;
-  }
-
-  .locbar {
-    align-items: stretch;
-    flex-direction: column;
-
-    padding: 15px;
-    gap: 13px;
-  }
-
-  .btn.primary {
-    width: 100%;
-  }
-
-  #map {
-    height: 350px;
-    border-radius: 17px;
-  }
-
-  .section-head h2 {
-    font-size: 19px;
-  }
-
-  .section-caption {
-    font-size: 10px;
-  }
-
-  .card {
-    grid-template-columns: 92px minmax(0, 1fr);
-    gap: 12px;
-
-    padding: 12px;
-    border-radius: 16px;
-  }
-
-  .photo {
-    width: 92px;
-    height: 92px;
-    border-radius: 12px;
-  }
-
-  .card h3 {
-    font-size: 15px;
-  }
-
-  .actions button {
-    min-width: 100%;
-    min-height: 46px;
-  }
-
-  .route-toggle {
-    min-height: 65px;
-  }
-}
-
-/* =========================================
-   SMALL MOBILE
-========================================= */
-
-@media (max-width: 360px) {
-
-  .header-tag {
-    display: none;
-  }
-
-  .hero h2 {
-    font-size: 26px;
-  }
-
-  .card {
-    grid-template-columns: 78px minmax(0, 1fr);
-    gap: 10px;
-  }
-
-  .photo {
-    width: 78px;
-    height: 78px;
-  }
-
-  .section-caption {
-    display: none;
-  }
-}
-
-/* =========================================
-   ACCESSIBILITY
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-
-/* =========================================
-   REDESIGN 2026 - COMPACT MOBILITY UI
-========================================= */
-
-:root {
-  --green: #126047;
-  --green-dark: #0c4936;
-  --green-soft: #eaf4ee;
-  --ink: #182820;
-  --muted: #718078;
-  --line: #e4ebe6;
-  --background: #f4f7f5;
-}
-
-/* 전체 폭과 기본 여백 */
-
-.header-inner,
-main {
-  width: min(100% - 40px, 1040px) !important;
-}
-
-main {
-  padding: 0 0 40px !important;
-}
-
-/* 상단 헤더 */
-
-.header {
-  padding: 13px 20px !important;
-  box-shadow: none !important;
-}
-
-.header-inner {
-  min-height: 54px;
-}
-
-.logo {
-  width: 43px;
-  height: 43px;
-  border-radius: 13px;
-}
-
-.header h1 {
-  font-size: 19px !important;
-}
-
-/* 소개 영역 */
-
-.hero {
-  margin: 22px 0 16px !important;
-  padding: 25px 30px !important;
-  border-radius: 20px !important;
-  background: linear-gradient(115deg, #0c4936, #197252) !important;
-  color: white !important;
-}
-
-.hero-eyebrow {
-  color: #c4e2d1 !important;
-  margin-bottom: 8px !important;
-}
-
-.hero h2 {
-  color: white !important;
-  font-size: clamp(24px, 4vw, 32px) !important;
-}
-
-.hero-description {
-  color: #e0eee5 !important;
-  margin-top: 8px !important;
-  font-size: 14px !important;
-}
-
-/* 현재 위치 */
-
-.locbar {
-  margin-bottom: 28px !important;
-  padding: 14px 19px !important;
-  border-radius: 15px !important;
-  box-shadow: 0 2px 9px rgba(20, 50, 35, .035) !important;
-}
-
-.location-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-}
-
-.locbar h2 {
-  font-size: 14px !important;
-}
-
-.btn {
-  min-height: 43px !important;
-  border-radius: 10px !important;
-}
-
-/* 섹션 제목 */
-
-.section-head {
-  margin-bottom: 12px !important;
-}
-
-.section-head h2 {
-  font-size: 20px !important;
-}
-
-.section-eyebrow {
-  font-size: 10px !important;
-}
-
-/* 지도 */
-
-.map-section {
-  margin-bottom: 18px !important;
-}
-
-#map {
-  height: 430px !important;
-  border-radius: 16px !important;
-  box-shadow: 0 3px 12px rgba(20, 50, 35, .06) !important;
-}
-
-/* 경로 안내 */
-
-.route-panel {
-  margin: 14px 0 20px !important;
-}
-
-.route-toggle {
-  min-height: 58px !important;
-  border-radius: 13px !important;
-  box-shadow: none !important;
-}
-
-.route-icon {
-  width: 35px;
-  height: 35px;
-  border-radius: 10px;
-}
-
-/* 주의사항 */
-
-.notice {
-  margin: 20px 0 28px !important;
-  padding: 14px 17px !important;
-  border-radius: 13px !important;
-}
-
-.notice p {
-  line-height: 1.65 !important;
-}
-
-/* 충전소 목록 */
-
-.station-section {
-  margin-top: 20px !important;
-}
-
-.cards {
-  gap: 11px !important;
-}
-
-/* 충전소 카드 */
-
-.card {
-  grid-template-columns: 108px minmax(0, 1fr) !important;
-  gap: 16px !important;
-  padding: 13px !important;
-  border-radius: 15px !important;
-  box-shadow: 0 2px 9px rgba(20, 50, 35, .035) !important;
-}
-
-.photo {
-  width: 108px !important;
-  height: 108px !important;
-  border-radius: 11px !important;
-}
-
-.card h3 {
-  font-size: 16px !important;
-  margin-bottom: 5px !important;
-}
-
-.meta {
-  font-size: 12px !important;
-  line-height: 1.5 !important;
-}
-
-.distance {
-  margin-top: 5px !important;
-  font-size: 12px !important;
-}
-
-/* 버튼 두 개를 나란히 배치 */
-
-.actions {
-  display: flex !important;
-  flex-wrap: nowrap !important;
-  gap: 8px !important;
-  margin-top: 10px !important;
-}
-
-.actions button {
-  flex: 1 1 0 !important;
-  min-width: 0 !important;
-  min-height: 40px !important;
-  padding: 7px 9px !important;
-  border-radius: 9px !important;
-  font-size: 12px !important;
-}
-
-/* 모바일 */
-
-@media (max-width: 600px) {
-
-  .header-inner,
-  main {
-    width: calc(100% - 28px) !important;
-  }
-
-  .header {
-    padding: 11px 14px !important;
-  }
-
-  .header-tag {
-    display: none;
-  }
-
-  .hero {
-    margin-top: 14px !important;
-    padding: 21px 19px !important;
-    border-radius: 15px !important;
-  }
-
-  .hero h2 {
-    font-size: 25px !important;
-  }
-
-  .hero-description {
-    font-size: 13px !important;
-  }
-
-  .locbar {
-    flex-direction: row !important;
-    align-items: center !important;
-    padding: 12px !important;
-    gap: 8px !important;
-  }
-
-  .location-content {
-    gap: 8px !important;
-  }
-
-  .location-icon {
-    width: 35px;
-    height: 35px;
-  }
-
-  .locbar .btn.primary {
-    width: auto !important;
-    min-height: 40px !important;
-    padding: 8px 11px !important;
-    white-space: nowrap;
-    font-size: 11px !important;
-  }
-
-  #map {
-    height: 340px !important;
-  }
-
-  .card {
-    grid-template-columns: 86px minmax(0, 1fr) !important;
-    gap: 11px !important;
-    padding: 10px !important;
-  }
-
-  .photo {
-    width: 86px !important;
-    height: 86px !important;
-  }
-
-  .card h3 {
-    font-size: 14px !important;
-  }
-
-  .meta {
-    font-size: 11px !important;
-  }
-
-  .actions {
-    grid-column: 1 / -1;
-    margin-top: 9px !important;
-  }
-
-  .actions button {
-    min-height: 39px !important;
-    font-size: 11px !important;
-  }
-
-  .route-toggle {
-    min-height: 55px !important;
-  }
-}
-
-@media (max-width: 360px) {
-
-  .locbar {
-    flex-wrap: wrap;
-  }
-
-  .locbar .btn.primary {
-    width: 100% !important;
-  }
-
-  .card {
-    grid-template-columns: 74px minmax(0, 1fr) !important;
-  }
-
-  .photo {
-    width: 74px !important;
-    height: 74px !important;
-  }
-}
-
-
-/* =========================================
-   STATION CARD - NEW INFORMATION LAYOUT
-========================================= */
-
 .station-card {
   display: block !important;
   padding: 17px !important;
-  border: 1px solid #e1e9e3 !important;
-  border-radius: 17px !important;
-  background: #fff !important;
-  box-shadow: 0 3px 12px rgba(20,50,35,.04) !important;
+  background: white;
+  border: 1px solid #e1e9e3;
+  border-radius: 17px;
+  box-shadow: 0 3px 12px rgba(20,50,35,.04);
 }
 
-/* 사진 + 기본 정보 */
+/* Photo and basic information */
 
 .station-top {
   display: grid;
@@ -1252,7 +578,16 @@ main {
   width: 116px !important;
   height: 116px !important;
   object-fit: cover;
-  border-radius: 12px !important;
+  border-radius: 12px;
+  background: #edf2ee;
+}
+
+.no-photo {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .station-main {
@@ -1260,9 +595,10 @@ main {
 }
 
 .station-main h3 {
-  margin: 0 0 7px !important;
-  font-size: 18px !important;
+  margin: 0 0 7px;
+  font-size: 18px;
   font-weight: 850;
+  line-height: 1.4;
 }
 
 .station-installation {
@@ -1273,14 +609,17 @@ main {
 }
 
 .station-main .distance {
-  margin: 0 !important;
+  display: inline-block;
+  margin: 0;
   padding: 5px 9px;
   background: #edf5ef;
   border-radius: 7px;
-  font-size: 12px !important;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 850;
 }
 
-/* 상세 정보 영역 */
+/* Details */
 
 .station-details {
   margin-top: 16px;
@@ -1308,7 +647,7 @@ main {
   word-break: keep-all;
 }
 
-/* 운영시간 */
+/* Operating hours */
 
 .station-hours {
   display: grid;
@@ -1320,10 +659,10 @@ main {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  min-width: 0;
   padding: 10px 9px;
   background: #f5f8f5;
   border-radius: 9px;
-  min-width: 0;
 }
 
 .hour-item strong {
@@ -1334,7 +673,7 @@ main {
   overflow-wrap: anywhere;
 }
 
-/* 충전 대수 + 전화번호 */
+/* Additional information */
 
 .station-extra {
   display: flex;
@@ -1350,27 +689,141 @@ main {
   font-weight: 800;
 }
 
-/* 하단 버튼 */
+/* Station buttons */
 
 .station-card .actions {
-  display: grid !important;
+  display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 9px !important;
-  margin-top: 16px !important;
+  gap: 9px;
+  margin-top: 16px;
   padding-top: 13px;
   border-top: 1px solid #edf1ed;
 }
 
 .station-card .actions button {
-  min-width: 0 !important;
-  min-height: 43px !important;
-  border-radius: 9px !important;
-  font-size: 13px !important;
+  min-width: 0;
+  min-height: 43px;
+  padding: 7px 9px;
+  border: 1px solid #c8dbce;
+  border-radius: 9px;
+  background: #f0f6f1;
+  color: var(--green-dark);
+  font-size: 13px;
+  font-weight: 850;
 }
 
-/* 모바일 */
+.station-card .actions button.route {
+  border-color: var(--green);
+  background: var(--green);
+  color: white;
+}
 
-@media (max-width: 540px) {
+.station-card .actions button:disabled {
+  opacity: .45;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+  margin-top: 35px;
+  padding: 19px 2px 8px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+footer p {
+  margin: 4px 0;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .header-inner,
+  main {
+    width: calc(100% - 28px);
+  }
+
+  .header {
+    padding: 11px 14px;
+  }
+
+  .header h1 {
+    font-size: 18px;
+  }
+
+  .header-tag {
+    display: none;
+  }
+
+  .hero {
+    margin-top: 14px;
+    padding: 21px 19px;
+    border-radius: 15px;
+  }
+
+  .hero h2 {
+    font-size: 25px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .locbar {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .location-content {
+    gap: 8px;
+  }
+
+  .location-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .location-icon span {
+    font-size: 24px;
+  }
+
+  .locbar h2 {
+    font-size: 13px;
+  }
+
+  .locbar p {
+    font-size: 11px;
+  }
+
+  .locbar .btn.primary {
+    width: auto;
+    min-height: 40px;
+    padding: 8px 11px;
+    white-space: nowrap;
+    font-size: 11px;
+  }
+
+  #map {
+    height: 340px;
+    border-radius: 15px;
+  }
+
+  .section-head h2 {
+    font-size: 19px;
+  }
+
+  .section-caption {
+    font-size: 10px;
+  }
 
   .station-card {
     padding: 13px !important;
@@ -1384,11 +837,11 @@ main {
   .station-photo {
     width: 94px !important;
     height: 94px !important;
-    border-radius: 10px !important;
+    border-radius: 10px;
   }
 
   .station-main h3 {
-    font-size: 16px !important;
+    font-size: 16px;
   }
 
   .station-installation {
@@ -1413,22 +866,43 @@ main {
   }
 
   .station-extra {
-    font-size: 11px;
     gap: 7px 13px;
+    font-size: 11px;
   }
 
   .station-card .actions {
     grid-template-columns: 1fr 1fr;
-    gap: 7px !important;
+    gap: 7px;
   }
 
   .station-card .actions button {
-    font-size: 12px !important;
-    min-height: 42px !important;
+    min-height: 42px;
+    font-size: 12px;
+  }
+
+  .route-toggle {
+    min-height: 55px;
   }
 }
 
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
 @media (max-width: 360px) {
+
+  .locbar {
+    flex-wrap: wrap;
+  }
+
+  .locbar .btn.primary {
+    width: 100%;
+  }
+
+  .hero h2 {
+    font-size: 24px;
+  }
+
   .station-top {
     grid-template-columns: 78px minmax(0,1fr);
     gap: 10px;
@@ -1440,10 +914,27 @@ main {
   }
 
   .station-main h3 {
-    font-size: 15px !important;
+    font-size: 15px;
   }
 
   .hour-item strong {
     font-size: 10px;
+  }
+
+  .section-caption {
+    display: none;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
