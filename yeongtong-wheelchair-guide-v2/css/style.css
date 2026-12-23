@@ -1,9 +1,3 @@
-
-/* =========================================
-   YEONGTONG MOBILITY
-   Clean Modern Mobility UI
-========================================= */
-
 * {
   box-sizing: border-box;
 }
@@ -401,7 +395,8 @@ main {
 ========================================= */
 
 .route-panel {
-  margin: 14px 0 20px;
+  /*margin: 14px 0 20px;*/
+  display: none !important;
 }
 
 .route-toggle {
@@ -890,45 +885,33 @@ footer p {
 ========================================= */
 
 @media (max-width: 360px) {
-
   .locbar {
     flex-wrap: wrap;
   }
-
   .locbar .btn.primary {
     width: 100%;
   }
-
   .hero h2 {
     font-size: 24px;
   }
-
   .station-top {
     grid-template-columns: 78px minmax(0,1fr);
     gap: 10px;
   }
-
   .station-photo {
     width: 78px !important;
     height: 78px !important;
   }
-
   .station-main h3 {
     font-size: 15px;
   }
-
   .hour-item strong {
     font-size: 10px;
   }
-
   .section-caption {
     display: none;
   }
 }
-
-/* =========================================
-   ACCESSIBILITY
-========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   *,
