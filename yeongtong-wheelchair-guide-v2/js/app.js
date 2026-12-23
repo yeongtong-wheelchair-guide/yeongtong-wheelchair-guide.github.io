@@ -33,7 +33,14 @@ function hoursText(obj){
 }
 
 function initMap(){
-  map=L.map("map").setView(INITIAL_CENTER,13);
+  map=L.map("map",{
+    rotate:true,
+    touchRotate:true,
+    rotateControl:{
+      position:"bottomright",
+      closeOnZeroBearing:false
+    }
+  }).setView(INITIAL_CENTER,13);
   L.tileLayer(
     "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     {
