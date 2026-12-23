@@ -421,22 +421,40 @@ async function showRoute(s){
 }
 
 async function start(){
- initMap();
- el("gps-btn").addEventListener("click",locate);
- el("sort").addEventListener("change",render);
- el("route-toggle").addEventListener("click",()=>{
-   const box=el("route-box");
-   const isOpening=box.hidden;
-   box.hidden=!isOpening;
-   el("route-toggle").innerHTML=isOpening
-     ? '<span>상세 경로 접기</span><span class="route-arrow">▲</span>'
-     : '<span>상세 경로 열기</span><span class="route-arrow">▼</span>';
-   el("route-toggle").setAttribute(
-     "aria-expanded",
-     String(isOpening)
-   );
- });
- 
+  initMap();
+  el("gps-btn").addEventListener("click",locate);
+  el("sort").addEventListener("change",render);
+  el("stations").addEventListener("click",e=>{
+    const b=e.target.closest("button[data-action]");
+    if(!b)return;
+    const s=stations.find(x=>x.id===b.dataset.id);
+    if(!s)return;
+    if(b.dataset.action==="map"&&valid(s)){
+      focusStation(s);
+    }
+    if(b.dataset.action==="route"&&valid(s)){
+      if(!current){
+        alert("우선 상단의 [현재 위치 찾기] 버튼을 눌러주세요.");
+        return;
+      }
+      focusStation(s);
+      showRoute(s);
+    }
+  });
+  try{
+    const res=await fetch(DATA_URL);
+    if(!res.ok){
+      throw new Error("충전소 데이터 파일을 불러오지 못했습니다.");
+    }
+    stations=await res.json();
+    addMarkers();
+    render();
+  }catch(e){
+    el("count").textContent=e.message;
+    console.error(e);
+  }
+}
+
  el("stations").addEventListener("click",e=>{
   const b=e.target.closest("button[data-action]");if(!b)return;
   const s=stations.find(x=>x.id===b.dataset.id);if(!s)return;
