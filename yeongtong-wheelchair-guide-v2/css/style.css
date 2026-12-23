@@ -899,3 +899,328 @@ footer p {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =========================================
+   REDESIGN 2026 - COMPACT MOBILITY UI
+========================================= */
+
+:root {
+  --green: #126047;
+  --green-dark: #0c4936;
+  --green-soft: #eaf4ee;
+  --ink: #182820;
+  --muted: #718078;
+  --line: #e4ebe6;
+  --background: #f4f7f5;
+}
+
+/* 전체 폭과 기본 여백 */
+
+.header-inner,
+main {
+  width: min(100% - 40px, 1040px) !important;
+}
+
+main {
+  padding: 0 0 40px !important;
+}
+
+/* 상단 헤더 */
+
+.header {
+  padding: 13px 20px !important;
+  box-shadow: none !important;
+}
+
+.header-inner {
+  min-height: 54px;
+}
+
+.logo {
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+}
+
+.header h1 {
+  font-size: 19px !important;
+}
+
+/* 소개 영역 */
+
+.hero {
+  margin: 22px 0 16px !important;
+  padding: 25px 30px !important;
+  border-radius: 20px !important;
+  background: linear-gradient(115deg, #0c4936, #197252) !important;
+  color: white !important;
+}
+
+.hero-eyebrow {
+  color: #c4e2d1 !important;
+  margin-bottom: 8px !important;
+}
+
+.hero h2 {
+  color: white !important;
+  font-size: clamp(24px, 4vw, 32px) !important;
+}
+
+.hero-description {
+  color: #e0eee5 !important;
+  margin-top: 8px !important;
+  font-size: 14px !important;
+}
+
+/* 현재 위치 */
+
+.locbar {
+  margin-bottom: 28px !important;
+  padding: 14px 19px !important;
+  border-radius: 15px !important;
+  box-shadow: 0 2px 9px rgba(20, 50, 35, .035) !important;
+}
+
+.location-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+
+.locbar h2 {
+  font-size: 14px !important;
+}
+
+.btn {
+  min-height: 43px !important;
+  border-radius: 10px !important;
+}
+
+/* 섹션 제목 */
+
+.section-head {
+  margin-bottom: 12px !important;
+}
+
+.section-head h2 {
+  font-size: 20px !important;
+}
+
+.section-eyebrow {
+  font-size: 10px !important;
+}
+
+/* 지도 */
+
+.map-section {
+  margin-bottom: 18px !important;
+}
+
+#map {
+  height: 430px !important;
+  border-radius: 16px !important;
+  box-shadow: 0 3px 12px rgba(20, 50, 35, .06) !important;
+}
+
+/* 경로 안내 */
+
+.route-panel {
+  margin: 14px 0 20px !important;
+}
+
+.route-toggle {
+  min-height: 58px !important;
+  border-radius: 13px !important;
+  box-shadow: none !important;
+}
+
+.route-icon {
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+}
+
+/* 주의사항 */
+
+.notice {
+  margin: 20px 0 28px !important;
+  padding: 14px 17px !important;
+  border-radius: 13px !important;
+}
+
+.notice p {
+  line-height: 1.65 !important;
+}
+
+/* 충전소 목록 */
+
+.station-section {
+  margin-top: 20px !important;
+}
+
+.cards {
+  gap: 11px !important;
+}
+
+/* 충전소 카드 */
+
+.card {
+  grid-template-columns: 108px minmax(0, 1fr) !important;
+  gap: 16px !important;
+  padding: 13px !important;
+  border-radius: 15px !important;
+  box-shadow: 0 2px 9px rgba(20, 50, 35, .035) !important;
+}
+
+.photo {
+  width: 108px !important;
+  height: 108px !important;
+  border-radius: 11px !important;
+}
+
+.card h3 {
+  font-size: 16px !important;
+  margin-bottom: 5px !important;
+}
+
+.meta {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+.distance {
+  margin-top: 5px !important;
+  font-size: 12px !important;
+}
+
+/* 버튼 두 개를 나란히 배치 */
+
+.actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  margin-top: 10px !important;
+}
+
+.actions button {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  min-height: 40px !important;
+  padding: 7px 9px !important;
+  border-radius: 9px !important;
+  font-size: 12px !important;
+}
+
+/* 모바일 */
+
+@media (max-width: 600px) {
+
+  .header-inner,
+  main {
+    width: calc(100% - 28px) !important;
+  }
+
+  .header {
+    padding: 11px 14px !important;
+  }
+
+  .header-tag {
+    display: none;
+  }
+
+  .hero {
+    margin-top: 14px !important;
+    padding: 21px 19px !important;
+    border-radius: 15px !important;
+  }
+
+  .hero h2 {
+    font-size: 25px !important;
+  }
+
+  .hero-description {
+    font-size: 13px !important;
+  }
+
+  .locbar {
+    flex-direction: row !important;
+    align-items: center !important;
+    padding: 12px !important;
+    gap: 8px !important;
+  }
+
+  .location-content {
+    gap: 8px !important;
+  }
+
+  .location-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .locbar .btn.primary {
+    width: auto !important;
+    min-height: 40px !important;
+    padding: 8px 11px !important;
+    white-space: nowrap;
+    font-size: 11px !important;
+  }
+
+  #map {
+    height: 340px !important;
+  }
+
+  .card {
+    grid-template-columns: 86px minmax(0, 1fr) !important;
+    gap: 11px !important;
+    padding: 10px !important;
+  }
+
+  .photo {
+    width: 86px !important;
+    height: 86px !important;
+  }
+
+  .card h3 {
+    font-size: 14px !important;
+  }
+
+  .meta {
+    font-size: 11px !important;
+  }
+
+  .actions {
+    grid-column: 1 / -1;
+    margin-top: 9px !important;
+  }
+
+  .actions button {
+    min-height: 39px !important;
+    font-size: 11px !important;
+  }
+
+  .route-toggle {
+    min-height: 55px !important;
+  }
+}
+
+@media (max-width: 360px) {
+
+  .locbar {
+    flex-wrap: wrap;
+  }
+
+  .locbar .btn.primary {
+    width: 100% !important;
+  }
+
+  .card {
+    grid-template-columns: 74px minmax(0, 1fr) !important;
+  }
+
+  .photo {
+    width: 74px !important;
+    height: 74px !important;
+  }
+}
