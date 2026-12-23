@@ -129,33 +129,37 @@ function startDeviceHeading(){
     if(Number.isFinite(event.webkitCompassHeading)){
       heading = event.webkitCompassHeading;
     }
-    else if(event.absolute && Number.isFinite(event.alpha)){
+    else if(Number.isFinite(event.alpha)){
       heading = (360 - event.alpha) % 360;
     }
     if(heading === null) return;
+    const screenAngle =
+      window.screen?.orientation?.angle ??
+      window.orientation ??
+      0;
+    heading = (heading + screenAngle) % 360;
     const arrow = document.querySelector(".user-heading-arrow");
     if(!arrow) return;
     arrow.style.transform = `rotate(${heading}deg)`;
     arrow.style.opacity = "1";
   }
   function registerSensor(){
-    window.addEventListener(
-      "deviceorientation",
-      handleOrientation,
-      true
-    );
+    window.removeEventListener("deviceorientation", handleOrientation, true);
+    window.removeEventListener("deviceorientationabsolute", handleOrientation, true);
+    window.addEventListener("deviceorientation", handleOrientation, true);
+    window.addEventListener("deviceorientationabsolute", handleOrientation, true);
     headingStarted = true;
   }
   if(typeof DeviceOrientationEvent.requestPermission === "function"){
-    DeviceOrientationEvent.requestPermission(true)
-      .then(permission => {
+    DeviceOrientationEvent.requestPermission()
+      .then(permission=>{
         if(permission === "granted"){
           registerSensor();
         }else{
           console.log("방향 센서 권한이 거부되었습니다.");
         }
       })
-      .catch(error => {
+      .catch(error=>{
         console.log("방향 센서 오류:", error);
       });
   }else{
