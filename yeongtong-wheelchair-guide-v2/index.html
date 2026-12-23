@@ -58,6 +58,35 @@
     <div id="map" aria-label="충전소 지도"></div>
     <p class="attribution">© OpenStreetMap contributors</p>
   </section>
+  <section class="route-panel">
+    <button
+      id="route-toggle"
+      class="route-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="route-box"
+      disabled>
+      <span class="route-toggle-content">
+        <span class="route-icon">➤</span>
+        <span>
+          <strong>상세 경로 안내</strong>
+          <small>선택한 충전소까지 이동 경로 확인</small>
+        </span>
+      </span>
+      <span class="route-arrow">▼</span>
+    </button>
+    <div id="route-box" class="route-box" hidden>
+      <div class="route-head">
+        <h2 id="route-title">경로 안내</h2>
+      </div>
+      <p id="route-info" role="status" aria-live="polite"></p>
+      <ol id="instructions"></ol>
+      <p class="warning">
+        자동 경로이며 현장 검증된 휠체어 안전 경로가 아닙니다.
+        경로가 계단·턱·급경사 등을 포함할 수 있습니다.
+      </p>
+    </div>
+  </section>
   <section class="notice">
     <div class="notice-heading">
       <span>!</span>
