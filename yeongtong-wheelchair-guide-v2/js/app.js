@@ -103,26 +103,71 @@ function addMarkers(){
 function render(){
  const mode=el("sort").value;
  let list=[...stations];
- if(mode==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"ko"));
- else if(current)list.sort((a,b)=>(valid(a)?kmDistance(current,a):Infinity)-(valid(b)?kmDistance(current,b):Infinity));
+ if(mode==="name"){
+  list.sort((a,b)=>a.name.localeCompare(b.name,"ko"));
+ }else if(current){
+  list.sort((a,b)=>
+   (valid(a)?kmDistance(current,a):Infinity)-
+   (valid(b)?kmDistance(current,b):Infinity)
+  );
+ }
  el("count").textContent=`(${stations.length}개 설치 기록)`;
  const date=stations.map(s=>s.dataDate).filter(Boolean).sort().at(-1);
  el("updated").textContent=date?`제공 데이터 기준일: ${date}`:"";
  el("stations").innerHTML=list.map(s=>{
-  const dist=current&&valid(s)?distanceText(kmDistance(current,s)):(valid(s)?"현재 위치 확인 후 거리 표시":"좌표 없음");
-  const photo=s.photo?`<img class="photo" src="${esc(s.photo)}" alt="${esc(s.name)} 충전소 사진">`:`<div class="photo no-photo">사진<br>미등록</div>`;
-  return `<article class="card">${photo}<div>
-   <h3>${esc(s.name)}</h3>
-   <p class="meta">${esc(s.installation)}</p>
-   <p class="meta">${esc(s.address)}</p>
-   <p class="meta">평일 ${hoursText(s.weekday)} · 토요일 ${hoursText(s.saturday)} · 공휴일 ${hoursText(s.holiday)}</p>
-   <p class="meta">동시 충전 ${s.simultaneousUse??"정보 없음"}대 · 문의 ${esc(s.phone||"정보 없음")}</p>
-   <div class="distance">${dist}</div>   
-   <div class="actions">
-    <button data-action="map" data-id="${s.id}" ${valid(s)?"":"disabled"}>지도에서 보기</button>
-    <button class="route" data-action="route" data-id="${s.id}" ${valid(s)?"":"disabled"}>경로 안내</button>
-   </div>
-  </div></article>`;
+  const dist=current&&valid(s)
+   ?distanceText(kmDistance(current,s))
+   :(valid(s)?"현재 위치 확인 후 거리 표시":"좌표 없음");
+  const photo=s.photo
+   ?`<img class="photo station-photo" src="${esc(s.photo)}" alt="${esc(s.name)} 충전소 사진">`
+   :`<div class="photo station-photo no-photo">사진 미등록</div>`;
+  const weekday=hoursText(s.weekday);
+  const saturday=hoursText(s.saturday);
+  const holiday=hoursText(s.holiday);
+  return `
+   <article class="card station-card">
+    <div class="station-top">
+     ${photo}
+     <div class="station-main">
+      <h3>${esc(s.name)}</h3>
+      <p class="station-installation">${esc(s.installation||"설치 위치 정보 없음")}</p>
+      <span class="distance">${esc(dist)}</span>
+     </div>
+    </div>
+    <div class="station-details">
+     <div class="station-address">
+      <span class="detail-label">주소</span>
+      <span class="detail-value">${esc(s.address||"주소 정보 없음")}</span>
+     </div>
+     <div class="station-hours">
+      <div class="hour-item">
+       <span class="detail-label">평일</span>
+       <strong>${esc(weekday)}</strong>
+      </div>
+      <div class="hour-item">
+       <span class="detail-label">토요일</span>
+       <strong>${esc(saturday)}</strong>
+      </div>
+      <div class="hour-item">
+       <span class="detail-label">공휴일</span>
+       <strong>${esc(holiday)}</strong>
+      </div>
+     </div>
+     <div class="station-extra">
+      <span>동시 충전 <strong>${esc(s.simultaneousUse??"정보 없음")}대</strong></span>
+      <span>문의 <strong>${esc(s.phone||"정보 없음")}</strong></span>
+     </div>
+    </div>
+    <div class="actions">
+     <button data-action="map" data-id="${esc(s.id)}" ${valid(s)?"":"disabled"}>
+      지도에서 보기
+     </button>
+     <button class="route" data-action="route" data-id="${esc(s.id)}" ${valid(s)?"":"disabled"}>
+      경로 안내
+     </button>
+    </div>
+   </article>
+  `;
  }).join("");
 }
 
