@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ko">
 <head>
@@ -6,10 +7,13 @@
 <meta name="theme-color" content="#104b38">
 <meta name="description" content="수원시 영통구 전동휠체어 급속충전기 위치 안내">
 <title>영통구 전동휠체어 충전소 안내</title>
+
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
+
 <header class="header">
   <div class="header-inner">
     <div class="brand">
@@ -22,7 +26,10 @@
     <div class="header-tag">YEONGTONG GUIDE</div>
   </div>
 </header>
+
 <main>
+
+  <!-- 메인 소개 -->
   <section class="hero">
     <p class="hero-eyebrow">WHEELCHAIR CHARGING GUIDE</p>
     <h2>가까운 충전소를<br>쉽게 찾아보세요.</h2>
@@ -31,6 +38,8 @@
       이동 경로를 간편하게 확인할 수 있습니다.
     </p>
   </section>
+
+  <!-- 현재 위치 -->
   <section class="locbar">
     <div class="location-content">
       <div class="location-icon">
@@ -43,10 +52,13 @@
         </p>
       </div>
     </div>
+
     <button id="gps-btn" class="btn primary">
       현재 위치 찾기
     </button>
   </section>
+
+  <!-- 충전소 지도 -->
   <section class="map-section">
     <div class="section-head">
       <div>
@@ -55,9 +67,12 @@
       </div>
       <span class="section-caption">지도 확대 · 회전 가능</span>
     </div>
+
     <div id="map" aria-label="충전소 지도"></div>
     <p class="attribution">© OpenStreetMap contributors</p>
   </section>
+
+  <!-- 이동 경로 이용 주의사항 -->
   <section class="notice">
     <div class="notice-heading">
       <span>!</span>
@@ -69,6 +84,8 @@
       휠체어 통행 안전을 보장하지 않습니다.
     </p>
   </section>
+
+  <!-- 충전소 목록 -->
   <section class="station-section">
     <div class="section-head">
       <div>
@@ -76,13 +93,17 @@
         <h2>충전소 찾기 <span id="count"></span></h2>
         <p id="updated"></p>
       </div>
+
       <select id="sort" aria-label="충전소 정렬">
         <option value="distance">가까운 순</option>
         <option value="name">이름순</option>
       </select>
     </div>
+
     <div id="stations" class="cards" aria-live="polite"></div>
   </section>
+
+  <!-- 하단 안내 -->
   <footer>
     <p>
       데이터 출처: 수원시 전동보장구 급속충전기 공공데이터
@@ -93,9 +114,12 @@
       방문 전 관리기관에 확인하세요.
     </p>
   </footer>
+
 </main>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="https://unpkg.com/leaflet-rotate@0.6.2/dist/leaflet-rotate.js"></script>
 <script src="js/app.js"></script>
+
 </body>
 </html>
