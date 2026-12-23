@@ -10,6 +10,7 @@ let lastRouteOrigin=null;
 let lastRouteAt=0;
 let isRouting=false;
 let headingStarted = false;
+let smoothedHeading = null;
 
 const el=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -124,9 +125,14 @@ function startDeviceHeading(){
     console.log("방향 센서를 지원하지 않는 기기입니다.");
     return;
   }
-  function handleOrientation(event){
+  function handleHeading(event){
     let heading = null;
-    if(Number.isFinite(event.webkitCompassHeading)){
+    if(event.type === "deviceorientationabsolute" &&
+       Number.isFinite(event.alpha)){
+      heading = (360 - event.alpha) % 360;
+    }
+    // iOS에서는 보정된 나침반 방향 우선
+    else if(Number.isFinite(event.webkitCompassHeading)){
       heading = event.webkitCompassHeading;
     }
     else if(Number.isFinite(event.alpha)){
@@ -138,16 +144,35 @@ function startDeviceHeading(){
       window.orientation ??
       0;
     heading = (heading + screenAngle) % 360;
+    if(smoothedHeading === null){
+      smoothedHeading = heading;
+    }else{
+      const difference =
+        ((heading - smoothedHeading + 540) % 360) - 180;
+      smoothedHeading =
+        (smoothedHeading + difference * 0.25 + 360) % 360;
+    }
     const arrow = document.querySelector(".user-heading-arrow");
     if(!arrow) return;
-    arrow.style.transform = `rotate(${heading}deg)`;
+    arrow.style.transform = `rotate(${smoothedHeading}deg)`;
     arrow.style.opacity = "1";
   }
   function registerSensor(){
-    window.removeEventListener("deviceorientation", handleOrientation, true);
-    window.removeEventListener("deviceorientationabsolute", handleOrientation, true);
-    window.addEventListener("deviceorientation", handleOrientation, true);
-    window.addEventListener("deviceorientationabsolute", handleOrientation, true);
+    window.removeEventListener("deviceorientation", handleHeading, true);
+    window.removeEventListener("deviceorientationabsolute", handleHeading, true);
+    if("ondeviceorientationabsolute" in window){
+      window.addEventListener(
+        "deviceorientationabsolute",
+        handleHeading,
+        true
+      );
+    }else{
+      window.addEventListener(
+        "deviceorientation",
+        handleHeading,
+        true
+      );
+    }
     headingStarted = true;
   }
   if(typeof DeviceOrientationEvent.requestPermission === "function"){
