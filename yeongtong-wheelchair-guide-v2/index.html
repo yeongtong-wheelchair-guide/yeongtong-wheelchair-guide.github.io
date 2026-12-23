@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#145b43">
+<meta name="theme-color" content="#104b38">
 <meta name="description" content="수원시 영통구 전동휠체어 급속충전기 위치 안내">
 <title>영통구 전동휠체어 충전소 안내</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
@@ -11,30 +11,70 @@
 </head>
 <body>
 <header class="header">
-  <div class="logo" aria-hidden="true">♿</div>
-  <div><h1>영통구 전동휠체어 충전소</h1><p>내 주변 충전소를 찾아보세요</p></div>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">♿</div>
+      <div>
+        <h1>영통 충전소</h1>
+        <p>전동휠체어 급속충전기 안내</p>
+      </div>
+    </div>
+    <div class="header-tag">YEONGTONG GUIDE</div>
+  </div>
 </header>
 <main>
-  <section class="locbar">
-    <div><h2>내 현재 위치</h2><p id="gps-status" role="status" aria-live="polite">위치 확인 전입니다.</p></div>
-    <button id="gps-btn" class="btn primary">현재 위치 찾기</button>
+  <section class="hero">
+    <p class="hero-eyebrow">WHEELCHAIR CHARGING GUIDE</p>
+    <h2>가까운 충전소를<br>쉽게 찾아보세요.</h2>
+    <p class="hero-description">
+      내 주변 전동휠체어 급속충전기 위치와<br>
+      이동 경로를 간편하게 확인할 수 있습니다.
+    </p>
   </section>
-
-  <div id="map" aria-label="충전소 지도"></div>
-  <p class="attribution">© OpenStreetMap contributors</p>
-  
+  <section class="locbar">
+    <div class="location-content">
+      <div class="location-icon">
+        <span>⌖</span>
+      </div>
+      <div>
+        <h2>내 현재 위치</h2>
+        <p id="gps-status" role="status" aria-live="polite">
+          위치 확인 전입니다.
+        </p>
+      </div>
+    </div>
+    <button id="gps-btn" class="btn primary">
+      현재 위치 찾기
+    </button>
+  </section>
+  <section class="map-section">
+    <div class="section-head">
+      <div>
+        <p class="section-eyebrow">EXPLORE MAP</p>
+        <h2>충전소 지도</h2>
+      </div>
+      <span class="section-caption">지도 확대 · 회전 가능</span>
+    </div>
+    <div id="map" aria-label="충전소 지도"></div>
+    <p class="attribution">© OpenStreetMap contributors</p>
+  </section>
   <section class="route-panel">
-  <button
-    id="route-toggle"
-    class="route-toggle"
-    type="button"
-    aria-expanded="false"
-    aria-controls="route-box"
-    disabled>
-    <span>상세 경로 열기</span>
-    <span class="route-arrow">▼</span>
-  </button>
-  
+    <button
+      id="route-toggle"
+      class="route-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="route-box"
+      disabled>
+      <span class="route-toggle-content">
+        <span class="route-icon">➤</span>
+        <span>
+          <strong>상세 경로 안내</strong>
+          <small>선택한 충전소까지 이동 경로 확인</small>
+        </span>
+      </span>
+      <span class="route-arrow">▼</span>
+    </button>
     <div id="route-box" class="route-box" hidden>
       <div class="route-head">
         <h2 id="route-title">경로 안내</h2>
@@ -47,26 +87,44 @@
       </p>
     </div>
   </section>
-
-  <aside class="notice">
-    <strong>이동 경로 이용 전 확인해 주세요</strong>
-    <p>경로는 OpenStreetMap 보행로 정보를 이용해 자동 계산한 참고 경로입니다. 실제 보도 턱, 경사, 계단, 공사, 출입 가능 여부를 모두 확인한 경로가 아니며 휠체어 통행 안전을 보장하지 않습니다.</p>
-  </aside>
-
-  <section>
+  <section class="notice">
+    <div class="notice-heading">
+      <span>!</span>
+      <strong>이동 경로 이용 전 확인해 주세요</strong>
+    </div>
+    <p>
+      경로는 OpenStreetMap 보행로 정보를 이용해 자동 계산한 참고 경로입니다.
+      실제 보도 턱, 경사, 계단, 공사, 출입 가능 여부를 모두 확인한 경로가 아니며
+      휠체어 통행 안전을 보장하지 않습니다.
+    </p>
+  </section>
+  <section class="station-section">
     <div class="section-head">
-      <div><h2>영통구 충전소 <span id="count"></span></h2><p id="updated"></p></div>
-      <select id="sort" aria-label="충전소 정렬"><option value="distance">가까운 순</option><option value="name">이름순</option></select>
+      <div>
+        <p class="section-eyebrow">CHARGING STATIONS</p>
+        <h2>충전소 찾기 <span id="count"></span></h2>
+        <p id="updated"></p>
+      </div>
+      <select id="sort" aria-label="충전소 정렬">
+        <option value="distance">가까운 순</option>
+        <option value="name">이름순</option>
+      </select>
     </div>
     <div id="stations" class="cards" aria-live="polite"></div>
   </section>
-
   <footer>
-    <p>데이터 출처: 사용자가 제공한 수원시 전동보장구 급속충전기 CSV (데이터 기준일자: 2026-08-01)</p>
-    <p>지도 © OpenStreetMap contributors · 충전기 운영 및 고장 여부는 방문 전 관리기관에 확인하세요.</p>
+    <p>
+      데이터 출처: 수원시 전동보장구 급속충전기 공공데이터
+      (데이터 기준일자: 2026-08-01)
+    </p>
+    <p>
+      지도 © OpenStreetMap contributors · 충전기 운영 및 고장 여부는
+      방문 전 관리기관에 확인하세요.
+    </p>
   </footer>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="https://unpkg.com/leaflet-rotate@0.6.2/dist/leaflet-rotate.js"></script>
 <script src="js/app.js"></script>
-</body></html>
+</body>
+</html>
