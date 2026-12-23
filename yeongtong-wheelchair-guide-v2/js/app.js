@@ -361,15 +361,11 @@ async function showRoute(s){
   const hasExistingRoute = !!routeLine;
   const savedZoom = map.getZoom();
   const savedCenter = map.getCenter();
-  isRouting=true;
-  routeDestination=s;
-  lastRouteAt=Date.now();
-  const origin={...current};
-  el("route-toggle").disabled=false;
-  el("route-title").textContent=`${s.name}까지 경로`;
-  el("route-info").textContent="경로 계산 중...";
-  el("instructions").innerHTML="";
-  const request={
+  isRouting = true;
+  routeDestination = s;
+  lastRouteAt = Date.now();
+  const origin = {...current};
+  const request = {
     locations:[
       {lat:origin.lat,lon:origin.lon},
       {lat:s.lat,lon:s.lon}
@@ -391,22 +387,22 @@ async function showRoute(s){
     }
   };
   try{
-    const res=await fetch(
+    const res = await fetch(
       `${ROUTE_URL}?json=${encodeURIComponent(JSON.stringify(request))}`
     );
     if(!res.ok) throw new Error("경로 서버 응답 오류");
-    const json=await res.json();
-    const trip=json.trip;
-    const leg=trip?.legs?.[0];
+    const json = await res.json();
+    const trip = json.trip;
+    const leg = trip?.legs?.[0];
     if(!leg?.shape) throw new Error("경로를 찾지 못했습니다.");
-    const coords=decodePolyline(leg.shape);
+    const coords = decodePolyline(leg.shape);
     if(routeLine) map.removeLayer(routeLine);
-    routeLine=L.polyline(coords,{
+    routeLine = L.polyline(coords,{
       color:"#1769d2",
       weight:7,
       opacity:.88
     }).addTo(map);
-    lastRouteOrigin=origin;
+    lastRouteOrigin = origin;
     if(!hasExistingRoute){
       map.fitBounds(routeLine.getBounds(),{
         padding:[25,25]
@@ -416,21 +412,11 @@ async function showRoute(s){
         animate:false
       });
     }
-    const dist=trip.summary?.length;
-    const mins=Math.round((trip.summary?.time||0)/60);
-    el("route-info").textContent=
-      `경로 거리 약 ${Number(dist).toFixed(2)}km · 예상 ${mins}분 (참고값)`;
-    el("instructions").innerHTML=
-      (leg.maneuvers||[])
-      .map(m=>`<li>${esc(m.instruction||"경로를 따라 이동하세요.")}</li>`)
-      .join("") || "<li>지도에 표시된 선을 참고하세요.</li>";
   }catch(e){
-    el("route-info").textContent=
-      "자동 경로를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
-    el("instructions").innerHTML=
-      `<li>${esc(e.message)}</li>`;
+    alert("자동 경로를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.");
+    console.error("경로 안내 오류:",e);
   }finally{
-    isRouting=false;
+    isRouting = false;
   }
 }
 
