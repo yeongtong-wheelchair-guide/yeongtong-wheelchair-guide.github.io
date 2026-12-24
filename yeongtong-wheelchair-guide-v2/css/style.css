@@ -1,7 +1,6 @@
 * {
   box-sizing: border-box;
 }
-
 :root {
   --green: #126047;
   --green-dark: #0c4936;
@@ -14,12 +13,10 @@
   --white: #ffffff;
   --blue: #1769d2;
 }
-
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 15px;
 }
-
 body {
   margin: 0;
   background: var(--background);
@@ -33,31 +30,25 @@ body {
   line-height: 1.6;
   letter-spacing: -0.035em;
 }
-
 button,
 select {
   font: inherit;
 }
-
 button {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-
 button:disabled {
   opacity: 0.48;
   cursor: not-allowed;
 }
-
 button:focus-visible,
 select:focus-visible {
   outline: 3px solid #e4aa36;
   outline-offset: 3px;
 }
 
-/* =========================================
-   HEADER
-========================================= */
+/*============== header ==============*/
 
 .header {
   background: var(--green-dark);
@@ -66,7 +57,6 @@ select:focus-visible {
   position: relative;
   z-index: 500;
 }
-
 .header-inner {
   width: min(100% - 40px, 1040px);
   min-height: 54px;
@@ -76,13 +66,11 @@ select:focus-visible {
   align-items: center;
   gap: 12px;
 }
-
 .brand {
   display: flex;
   align-items: center;
   gap: 13px;
 }
-
 .logo {
   width: 43px;
   height: 43px;
@@ -92,20 +80,17 @@ select:focus-visible {
   background: rgba(255,255,255,0.12);
   font-size: 25px;
 }
-
 .header h1 {
   margin: 0;
   font-size: 19px;
   font-weight: 850;
   line-height: 1.25;
 }
-
 .header p {
   margin: 4px 0 0;
   font-size: 12px;
   color: #d1e4d9;
 }
-
 .header-tag {
   font-size: 9px;
   font-weight: 800;
@@ -114,9 +99,7 @@ select:focus-visible {
   white-space: nowrap;
 }
 
-/* =========================================
-   MAIN
-========================================= */
+/*============== main ==============*/
 
 main {
   width: min(100% - 40px, 1040px);
@@ -124,9 +107,7 @@ main {
   padding: 0 0 40px;
 }
 
-/* =========================================
-   HERO
-========================================= */
+/*============== hero ==============*/
 
 .hero {
   margin: 22px 0 16px;
@@ -135,7 +116,6 @@ main {
   background: linear-gradient(115deg, #0c4936, #197252);
   color: white;
 }
-
 .hero-eyebrow {
   margin: 0 0 8px;
   color: #c4e2d1;
@@ -143,7 +123,6 @@ main {
   font-weight: 800;
   letter-spacing: 0.15em;
 }
-
 .hero h2 {
   margin: 0;
   color: white;
@@ -152,7 +131,6 @@ main {
   line-height: 1.35;
   letter-spacing: -0.065em;
 }
-
 .hero-description {
   margin: 8px 0 0;
   color: #e0eee5;
@@ -160,9 +138,7 @@ main {
   line-height: 1.75;
 }
 
-/* =========================================
-   LOCATION CARD
-========================================= */
+/*============== location card ==============*/
 
 .locbar {
   display: flex;
@@ -176,14 +152,12 @@ main {
   border-radius: 15px;
   box-shadow: 0 2px 9px rgba(20,50,35,.035);
 }
-
 .location-content {
   display: flex;
   align-items: center;
   gap: 12px;
   min-width: 0;
 }
-
 .location-icon {
   width: 40px;
   height: 40px;
@@ -194,18 +168,15 @@ main {
   background: #eaf2ff;
   color: var(--blue);
 }
-
 .location-icon span {
   font-size: 27px;
   line-height: 1;
 }
-
 .locbar h2 {
   margin: 0;
   font-size: 14px;
   font-weight: 800;
 }
-
 .locbar p {
   margin: 3px 0 0;
   color: var(--muted);
@@ -213,9 +184,7 @@ main {
   line-height: 1.5;
 }
 
-/* =========================================
-   BUTTONS
-========================================= */
+/*============== buttons ==============*/
 
 .btn {
   min-height: 43px;
@@ -226,24 +195,19 @@ main {
   font-weight: 800;
   transition: background .2s ease, transform .2s ease;
 }
-
 .primary {
   background: var(--green);
   color: white;
   box-shadow: 0 4px 10px rgba(20,91,67,.17);
 }
-
 .primary:hover {
   background: var(--green-deep);
 }
-
 .btn:active {
   transform: scale(.97);
 }
 
-/* =========================================
-   SECTION HEADINGS
-========================================= */
+/*============== section headings ==============*/
 
 .section-head {
   display: flex;
@@ -252,26 +216,22 @@ main {
   gap: 12px;
   margin-bottom: 12px;
 }
-
 .section-head h2 {
   margin: 0;
   font-size: 20px;
   font-weight: 850;
   letter-spacing: -.055em;
 }
-
 .section-head h2 span {
   color: var(--green);
   font-size: 14px;
   font-weight: 750;
 }
-
 .section-head > div > p:not(.section-eyebrow) {
   margin: 5px 0 0;
   color: var(--muted);
   font-size: 12px;
 }
-
 .section-eyebrow {
   margin: 0 0 5px;
   color: #7d9a87;
@@ -279,13 +239,11 @@ main {
   font-weight: 850;
   letter-spacing: .15em;
 }
-
 .section-caption {
   color: var(--muted);
   font-size: 11px;
   white-space: nowrap;
 }
-
 .section-head select {
   min-height: 40px;
   padding: 8px 12px;
@@ -297,14 +255,11 @@ main {
   font-weight: 750;
 }
 
-/* =========================================
-   MAP
-========================================= */
+/*============== map ==============*/
 
 .map-section {
   margin-bottom: 18px;
 }
-
 #map {
   height: 430px;
   overflow: hidden;
@@ -313,28 +268,23 @@ main {
   border-radius: 16px;
   box-shadow: 0 3px 12px rgba(20,50,35,.06);
 }
-
 .attribution {
   margin: 5px 4px 0;
   color: var(--muted);
   font-size: 10px;
   text-align: right;
 }
-
 .leaflet-bar {
   overflow: hidden;
   border: none !important;
   border-radius: 12px !important;
   box-shadow: 0 3px 12px rgba(0,0,0,.16) !important;
 }
-
 .leaflet-bar a {
   border-bottom-color: #edf0ed !important;
 }
 
-/* =========================================
-   MAP LOCATION BUTTON
-========================================= */
+/*============== map location btn ==============*/
 
 .map-location-btn {
   width: 46px;
@@ -349,21 +299,17 @@ main {
   cursor: pointer;
   box-shadow: 0 3px 10px rgba(0,0,0,.17);
 }
-
 .map-location-btn:active {
   background: #edf4ff;
 }
 
-/* =========================================
-   USER GPS MARKER
-========================================= */
+/*============== user GPS marker ==============*/
 
 .user-marker-wrap {
   position: relative;
   width: 40px;
   height: 40px;
 }
-
 .user-heading-arrow {
   position: absolute;
   top: 0;
@@ -377,7 +323,6 @@ main {
   opacity: 0;
   filter: drop-shadow(0 1px 2px rgba(0,0,0,.35));
 }
-
 .user-marker {
   position: absolute;
   top: 11px;
@@ -390,15 +335,12 @@ main {
   box-shadow: 0 0 0 2px #1769d2;
 }
 
-/* =========================================
-   ROUTE PANEL
-========================================= */
+/*============== route panel(Non - use) ==============*/
 
 .route-panel {
   /*margin: 14px 0 20px;*/
   display: none !important;
 }
-
 .route-toggle {
   width: 100%;
   min-height: 58px;
@@ -413,13 +355,11 @@ main {
   text-align: left;
   box-shadow: none;
 }
-
 .route-toggle-content {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-
 .route-icon {
   width: 35px;
   height: 35px;
@@ -430,29 +370,24 @@ main {
   color: var(--green);
   font-size: 21px;
 }
-
 .route-toggle strong {
   display: block;
   font-size: 14px;
   font-weight: 850;
 }
-
 .route-toggle small {
   display: block;
   margin-top: 3px;
   color: var(--muted);
   font-size: 11px;
 }
-
 .route-arrow {
   color: var(--green);
   font-size: 14px;
 }
-
 .route-box[hidden] {
   display: none !important;
 }
-
 .route-panel .route-box {
   margin-top: 10px;
   padding: 18px;
@@ -461,27 +396,22 @@ main {
   border-radius: 17px;
   box-shadow: 0 4px 15px rgba(23,50,35,.04);
 }
-
 .route-head h2 {
   font-size: 18px;
 }
-
 #route-info {
   margin: 12px 0;
   color: var(--muted);
   font-size: 14px;
 }
-
 #instructions {
   padding-left: 23px;
 }
-
 #instructions li {
   padding: 7px 0;
   border-bottom: 1px solid #edf1ed;
   font-size: 14px;
 }
-
 .warning {
   padding: 12px;
   background: #fff7e7;
@@ -492,9 +422,7 @@ main {
   line-height: 1.7;
 }
 
-/* =========================================
-   NOTICE
-========================================= */
+/*============== notice ==============*/
 
 .notice {
   margin: 20px 0 28px;
@@ -503,13 +431,11 @@ main {
   border: 1px solid #f0dfb7;
   border-radius: 13px;
 }
-
 .notice-heading {
   display: flex;
   align-items: center;
   gap: 9px;
 }
-
 .notice-heading > span {
   width: 22px;
   height: 22px;
@@ -521,12 +447,10 @@ main {
   font-size: 13px;
   font-weight: 900;
 }
-
 .notice-heading strong {
   color: #60491b;
   font-size: 13px;
 }
-
 .notice p {
   margin: 9px 0 0;
   color: #705e36;
@@ -534,22 +458,17 @@ main {
   line-height: 1.65;
 }
 
-/* =========================================
-   STATION LIST
-========================================= */
+/*============== station list ==============*/
 
 .station-section {
   margin-top: 20px;
 }
-
 .cards {
   display: grid;
   gap: 11px;
 }
 
-/* =========================================
-   STATION CARD
-========================================= */
+/*============== station card ==============*/
 
 .station-card {
   display: block !important;
@@ -560,7 +479,7 @@ main {
   box-shadow: 0 3px 12px rgba(20,50,35,.04);
 }
 
-/* Photo and basic information */
+/*============== photo and basic inform ==============*/
 
 .station-top {
   display: grid;
@@ -568,7 +487,6 @@ main {
   gap: 17px;
   align-items: center;
 }
-
 .station-photo {
   width: 116px !important;
   height: 116px !important;
@@ -576,7 +494,6 @@ main {
   border-radius: 12px;
   background: #edf2ee;
 }
-
 .no-photo {
   display: grid;
   place-items: center;
@@ -584,25 +501,21 @@ main {
   color: var(--muted);
   font-size: 12px;
 }
-
 .station-main {
   min-width: 0;
 }
-
 .station-main h3 {
   margin: 0 0 7px;
   font-size: 18px;
   font-weight: 850;
   line-height: 1.4;
 }
-
 .station-installation {
   margin: 0 0 9px;
   color: #68776e;
   font-size: 13px;
   line-height: 1.5;
 }
-
 .station-main .distance {
   display: inline-block;
   margin: 0;
@@ -614,27 +527,24 @@ main {
   font-weight: 850;
 }
 
-/* Details */
+/*============== details ==============*/
 
 .station-details {
   margin-top: 16px;
   padding-top: 14px;
   border-top: 1px solid #edf1ed;
 }
-
 .station-address {
   display: flex;
   flex-direction: column;
   gap: 4px;
   margin-bottom: 13px;
 }
-
 .detail-label {
   color: #89958d;
   font-size: 11px;
   font-weight: 700;
 }
-
 .detail-value {
   color: #35463b;
   font-size: 13px;
@@ -642,14 +552,13 @@ main {
   word-break: keep-all;
 }
 
-/* Operating hours */
+/*============== operating hour ==============*/
 
 .station-hours {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 8px;
 }
-
 .hour-item {
   display: flex;
   flex-direction: column;
@@ -659,7 +568,6 @@ main {
   background: #f5f8f5;
   border-radius: 9px;
 }
-
 .hour-item strong {
   color: #26392e;
   font-size: 12px;
@@ -668,7 +576,7 @@ main {
   overflow-wrap: anywhere;
 }
 
-/* Additional information */
+/*============== additional inform ==============*/
 
 .station-extra {
   display: flex;
@@ -678,13 +586,12 @@ main {
   color: #77847b;
   font-size: 12px;
 }
-
 .station-extra strong {
   color: #304a39;
   font-weight: 800;
 }
 
-/* Station buttons */
+/*============== station btn ==============*/
 
 .station-card .actions {
   display: grid;
@@ -694,7 +601,6 @@ main {
   padding-top: 13px;
   border-top: 1px solid #edf1ed;
 }
-
 .station-card .actions button {
   min-width: 0;
   min-height: 43px;
@@ -706,20 +612,16 @@ main {
   font-size: 13px;
   font-weight: 850;
 }
-
 .station-card .actions button.route {
   border-color: var(--green);
   background: var(--green);
   color: white;
 }
-
 .station-card .actions button:disabled {
   opacity: .45;
 }
 
-/* =========================================
-   FOOTER
-========================================= */
+/*============== footer ==============*/
 
 footer {
   margin-top: 35px;
@@ -729,76 +631,59 @@ footer {
   font-size: 11px;
   line-height: 1.8;
 }
-
 footer p {
   margin: 4px 0;
 }
 
-/* =========================================
-   MOBILE
-========================================= */
+/*============== mobile ==============*/
 
 @media (max-width: 600px) {
-
   .header-inner,
   main {
     width: calc(100% - 28px);
   }
-
   .header {
     padding: 11px 14px;
   }
-
   .header h1 {
     font-size: 18px;
   }
-
   .header-tag {
     display: none;
   }
-
   .hero {
     margin-top: 14px;
     padding: 21px 19px;
     border-radius: 15px;
   }
-
   .hero h2 {
     font-size: 25px;
   }
-
   .hero-description {
     font-size: 13px;
   }
-
   .locbar {
     flex-direction: row;
     align-items: center;
     gap: 8px;
     padding: 12px;
   }
-
   .location-content {
     gap: 8px;
   }
-
   .location-icon {
     width: 35px;
     height: 35px;
   }
-
   .location-icon span {
     font-size: 24px;
   }
-
   .locbar h2 {
     font-size: 13px;
   }
-
   .locbar p {
     font-size: 11px;
   }
-
   .locbar .btn.primary {
     width: auto;
     min-height: 40px;
@@ -806,83 +691,65 @@ footer p {
     white-space: nowrap;
     font-size: 11px;
   }
-
   #map {
     height: 340px;
     border-radius: 15px;
   }
-
   .section-head h2 {
     font-size: 19px;
   }
-
   .section-caption {
     font-size: 10px;
   }
-
   .station-card {
     padding: 13px !important;
   }
-
   .station-top {
     grid-template-columns: 94px minmax(0,1fr);
     gap: 12px;
   }
-
   .station-photo {
     width: 94px !important;
     height: 94px !important;
     border-radius: 10px;
   }
-
   .station-main h3 {
     font-size: 16px;
   }
-
   .station-installation {
     font-size: 12px;
   }
-
   .station-details {
     margin-top: 13px;
     padding-top: 12px;
   }
-
   .station-hours {
     gap: 6px;
   }
-
   .hour-item {
     padding: 9px 6px;
   }
-
   .hour-item strong {
     font-size: 11px;
   }
-
   .station-extra {
     gap: 7px 13px;
     font-size: 11px;
   }
-
   .station-card .actions {
     grid-template-columns: 1fr 1fr;
     gap: 7px;
   }
-
   .station-card .actions button {
     min-height: 42px;
     font-size: 12px;
   }
-
   .route-toggle {
     min-height: 55px;
   }
 }
 
-/* =========================================
-   SMALL MOBILE
-========================================= */
+/*============== small mobile ==============*/
 
 @media (max-width: 360px) {
   .locbar {
