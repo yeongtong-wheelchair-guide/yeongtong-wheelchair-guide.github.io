@@ -154,10 +154,10 @@ function render(){
       </div>
      </div>
      <div class="station-extra">
-      <span>동시 충전 <strong>${esc(s.simultaneousUse??"정보 없음")}대</strong></span>
-      <span>휴대폰 충전 <strong>${esc(s.phoneCharging??"정보 없음")}</strong></span>
-      <span>공기 주입 <strong>${esc(s.air??"정보 없음")}</strong></span>
-      <span>문의 <strong>${esc(s.phone||"정보 없음")}</strong></span>
+      <span>동시 충전 : <strong>${esc(s.simultaneousUse??"정보 없음")}대</strong></span>
+      <span>휴대폰 충전 : <strong>${esc(s.phoneCharging??"정보 없음")}</strong></span>
+      <span>공기 주입 : <strong>${esc(s.air??"정보 없음")}</strong></span>
+      <span>문의 : <strong>${esc(s.phone||"정보 없음")}</strong></span>
      </div>
     </div>
     <div class="actions">
