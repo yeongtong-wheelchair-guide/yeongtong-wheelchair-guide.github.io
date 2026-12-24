@@ -28,7 +28,7 @@ function distanceText(m){return m<1000?`${Math.round(m)}m (직선거리)`:`${(m/
 function hoursText(obj){
  if(!obj||!obj.start||!obj.end)return "정보 없음";
  if(obj.start==="00:00"&&obj.end==="23:59")return "00:00~23:59";
- if(obj.start==="00:00"&&obj.end==="00:00")return "운영하지 않음/정보 확인 필요";
+ if(obj.start==="00:00"&&obj.end==="00:00")return "운영하지 않음";
  return `${obj.start}~${obj.end}`;
 }
 
@@ -155,6 +155,8 @@ function render(){
      </div>
      <div class="station-extra">
       <span>동시 충전 <strong>${esc(s.simultaneousUse??"정보 없음")}대</strong></span>
+      <span>휴대폰 충전 <strong>${esc(s.phoneCharging??"정보 없음")}</strong></span>
+      <span>공기 주입 <strong>${esc(s.air??"정보 없음")}</strong></span>
       <span>문의 <strong>${esc(s.phone||"정보 없음")}</strong></span>
      </div>
     </div>
