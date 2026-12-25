@@ -149,14 +149,17 @@ main {
   gap: 8px;
   padding: 12px 0;
 }
-.hero-dots span {
+.hero-dots button {
   width: 8px;
   height: 8px;
+  padding: 0;
+  border: none;
   border-radius: 50%;
   background: #cbd5d0;
+  cursor: pointer;
   transition: all 0.25s ease;
 }
-.hero-dots span.active {
+.hero-dots button.active {
   width: 20px;
   border-radius: 10px;
   background: #145b43;
