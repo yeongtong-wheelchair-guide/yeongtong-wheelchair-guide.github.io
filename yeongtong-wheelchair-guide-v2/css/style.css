@@ -115,10 +115,10 @@ main {
   overflow: hidden;
   border-radius: 22px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 35px 20px;
-  background: #d9efff;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 35px;
+  background: #80c3f5;
 }
 .hero-image {
   position: absolute;
@@ -131,20 +131,20 @@ main {
 .hero-content {
   position: relative;
   z-index: 1;
-  text-align: center;
-  padding: 24px 30px;
-  border-radius: 18px;
-  background: rgba(10, 55, 65, 0.58);
-  color: #fff;
-  backdrop-filter: blur(7px);
   max-width: 600px;
+  text-align: left;
+  background: transparent;
+  padding: 0;
+  color: #fff;
+  backdrop-filter: none;
+  text-shadow: 0 2px 8px rgba(0,0,0,.45);
 }
 .hero-eyebrow {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
   margin: 0 0 12px;
-  color: #b9f5df;
+  color: #fff;
 }
 .hero-content h2 {
   font-size: clamp(22px, 3vw, 32px);
@@ -155,16 +155,13 @@ main {
   font-size: 14px;
   line-height: 1.6;
   margin: 0;
-  color: #f0faff;
+  color: #fff;
 }
 @media (max-width: 600px) {
   .hero {
     min-height: 240px;
+    padding: 22px 18px;
     border-radius: 16px;
-    padding: 20px 12px;
-  }
-  .hero-content {
-    padding: 18px 16px;
   }
   .hero-description {
     font-size: 12px;
