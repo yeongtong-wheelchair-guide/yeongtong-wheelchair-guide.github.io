@@ -74,31 +74,49 @@
     </div>
   </section>
 
-  <script>
-    const heroSlides = document.querySelector(".hero-slides");
-    const heroDots = document.querySelectorAll(".hero-dots button");
-    function updateHeroDots() {
-      const slideWidth = heroSlides.clientWidth;
-      if (!slideWidth) return;
-      const activeIndex = Math.round(
-        heroSlides.scrollLeft / slideWidth
-      );
-      heroDots.forEach((dot, index) => {
-        dot.classList.toggle("active", index === activeIndex);
-      });
-    }
-    heroSlides.addEventListener("scroll", updateHeroDots);
-    window.addEventListener("resize", updateHeroDots);
+<script>
+  const heroSlides = document.querySelector(".hero-slides");
+  const heroDots = document.querySelectorAll(".hero-dots button");
+  let scrollTimer;
+  function updateHeroDots() {
+    const slides = heroSlides.querySelectorAll(".hero-slide");
+    if (!slides.length) return;
+    const containerCenter = heroSlides.getBoundingClientRect().left + heroSlides.clientWidth / 2;
+    let activeIndex = 0;
+    let minDistance = Infinity;
+    slides.forEach((slide, index) => {
+      const slideCenter =
+        slide.getBoundingClientRect().left +
+        slide.getBoundingClientRect().width / 2;
+      const distance = Math.abs(containerCenter - slideCenter);
+      if (distance < minDistance) {
+        minDistance = distance;
+        activeIndex = index;
+      }
+    });
     heroDots.forEach((dot, index) => {
-      dot.addEventListener("click", () => {
+      dot.classList.toggle("active", index === activeIndex);
+    });
+  }
+  heroSlides.addEventListener("scroll", () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(updateHeroDots, 50);
+  });
+  heroSlides.addEventListener("scrollend", updateHeroDots);
+  window.addEventListener("resize", updateHeroDots);
+  heroDots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+      const targetSlide = heroSlides.querySelectorAll(".hero-slide")[index];
+      if (targetSlide) {
         heroSlides.scrollTo({
-          left: index * heroSlides.clientWidth,
+          left: targetSlide.offsetLeft,
           behavior: "smooth"
         });
-      });
+      }
     });
-    updateHeroDots();
-  </script>
+  });
+  updateHeroDots();
+</script>
   
   <section class="locbar">
     <div class="location-content">
