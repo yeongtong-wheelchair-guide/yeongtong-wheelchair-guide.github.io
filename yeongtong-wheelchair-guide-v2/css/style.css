@@ -50,53 +50,70 @@ select:focus-visible {
 
 /*============== header ==============*/
 
-.header {
-  background: var(--green-dark);
-  color: white;
-  padding: 13px 20px;
+.hero-slider {
   position: relative;
-  z-index: 500;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 20px;
 }
-.header-inner {
-  width: min(100% - 40px, 1040px);
-  min-height: 54px;
-  margin: auto;
+
+.hero-slides {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
-.brand {
+
+.hero-slides::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  display: block;
+  scroll-snap-align: start;
+}
+
+.hero-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+}
+
+.hero-dots {
   display: flex;
-  align-items: center;
-  gap: 13px;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 0;
 }
-.logo {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  border-radius: 13px;
-  background: rgba(255,255,255,0.12);
-  font-size: 25px;
+
+.hero-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5d0;
 }
-.header h1 {
-  margin: 0;
-  font-size: 19px;
-  font-weight: 850;
-  line-height: 1.25;
+
+.hero-dots span.active {
+  width: 20px;
+  border-radius: 10px;
+  background: #145b43;
 }
-.header p {
-  margin: 4px 0 0;
-  font-size: 12px;
-  color: #d1e4d9;
-}
-.header-tag {
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.13em;
-  color: #b9d5c5;
-  white-space: nowrap;
+
+@media (max-width: 600px) {
+  .hero-slide img {
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+  }
+
+  .hero-slider {
+    border-radius: 14px;
+  }
 }
 
 /*============== main ==============*/
