@@ -141,7 +141,7 @@ main {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 150px;
+  max-height: 250px;
   object-fit: contain;
 }
 .hero-dots {
@@ -174,6 +174,18 @@ main {
   }
   .hero-slides {
     border-radius: 14px;
+  }
+}
+/* 태블릿 */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .hero-slide img {
+    max-height: 240px;
+  }
+}
+/* 모바일 */
+@media (max-width: 600px) {
+  .hero-slide img {
+    max-height: 190px;
   }
 }
 
