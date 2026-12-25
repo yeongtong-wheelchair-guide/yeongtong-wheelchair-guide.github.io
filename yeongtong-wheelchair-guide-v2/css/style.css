@@ -132,12 +132,14 @@ main {
   display: block;
   scroll-snap-align: start;
 }
+.hero-slide picture {
+  display: block;
+  width: 100%;
+}
 .hero-slide img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 7;
-  object-fit: cover;
 }
 .hero-dots {
   display: flex;
@@ -157,10 +159,6 @@ main {
   background: #145b43;
 }
 @media (max-width: 600px) {
-  .hero-slide img {
-    aspect-ratio: 4 / 3;
-    object-fit: contain;
-  }
   .hero-slider {
     border-radius: 14px;
   }
