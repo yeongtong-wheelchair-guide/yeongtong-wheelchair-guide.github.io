@@ -74,6 +74,24 @@
       <span></span>
     </div>
   </section>
+
+  <script>
+    const heroSlides = document.querySelector(".hero-slides");
+    const heroDots = document.querySelectorAll(".hero-dots span");
+    function updateHeroDots() {
+      const slideWidth = heroSlides.clientWidth;
+      if (!slideWidth) return;
+      const activeIndex = Math.round(
+        heroSlides.scrollLeft / slideWidth
+      );
+      heroDots.forEach((dot, index) => {
+        dot.classList.toggle("active", index === activeIndex);
+      });
+    }
+    heroSlides.addEventListener("scroll", updateHeroDots);
+    window.addEventListener("resize", updateHeroDots);
+    updateHeroDots();
+  </script>
   
   <section class="locbar">
     <div class="location-content">
