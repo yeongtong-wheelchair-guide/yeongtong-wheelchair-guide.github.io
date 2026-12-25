@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ko">
 <head>
@@ -10,6 +11,7 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
 <header class="header">
   <div class="header-inner">
     <div class="brand">
@@ -22,26 +24,49 @@
     <div class="header-tag">YEONGTONG GUIDE</div>
   </div>
 </header>
+
 <main>
-  
+  <!-- 반응형 Hero 이미지 슬라이더 -->
   <section class="hero-slider">
     <div class="hero-slides">
+      <!-- 카드 1: 서비스 소개 -->
       <div class="hero-slide">
-        <img
-          src="images/hero-banner.png"
-          alt="가까운 전동휠체어 충전소를 찾아보세요"
-        >
+        <picture>
+          <source
+            media="(max-width: 600px)"
+            srcset="images/hero-banner-mobile.png"
+          >
+          <source
+            media="(max-width: 1024px)"
+            srcset="images/hero-banner-tablet.png"
+          >
+          <img
+            src="images/hero-banner-pc.png"
+            alt="가까운 전동휠체어 충전소를 찾아보세요"
+          >
+        </picture>
       </div>
+      <!-- 카드 2: 외부 정보 사이트 연결 -->
       <a
         href="https://AAA.com"
         class="hero-slide"
         target="_blank"
         rel="noopener noreferrer"
       >
-        <img
-          src="images/hero-info.png"
-          alt="전동휠체어 충전소 정보 제공 사이트"
-        >
+        <picture>
+          <source
+            media="(max-width: 600px)"
+            srcset="images/hero-info-mobile.png"
+          >
+          <source
+            media="(max-width: 1024px)"
+            srcset="images/hero-info-tablet.png"
+          >
+          <img
+            src="images/hero-info-pc.png"
+            alt="전동휠체어 충전소 정보 제공 사이트"
+          >
+        </picture>
       </a>
     </div>
     <div class="hero-dots">
@@ -66,6 +91,7 @@
       현재 위치 찾기
     </button>
   </section>
+
   <section class="map-section">
     <div class="section-head">
       <div>
@@ -77,6 +103,7 @@
     <div id="map" aria-label="충전소 지도"></div>
     <p class="attribution">© OpenStreetMap contributors</p>
   </section>
+
   <section class="route-panel">
     <button
       id="route-toggle"
@@ -84,7 +111,8 @@
       type="button"
       aria-expanded="false"
       aria-controls="route-box"
-      disabled>
+      disabled
+    >
       <span class="route-toggle-content">
         <span class="route-icon">➤</span>
         <span>
@@ -94,6 +122,7 @@
       </span>
       <span class="route-arrow">▼</span>
     </button>
+
     <div id="route-box" class="route-box" hidden>
       <div class="route-head">
         <h2 id="route-title">경로 안내</h2>
@@ -106,6 +135,7 @@
       </p>
     </div>
   </section>
+  
   <section class="notice">
     <div class="notice-heading">
       <span>!</span>
@@ -117,6 +147,7 @@
       휠체어 통행 안전을 보장하지 않습니다.
     </p>
   </section>
+  
   <section class="station-section">
     <div class="section-head">
       <div>
@@ -131,6 +162,7 @@
     </div>
     <div id="stations" class="cards" aria-live="polite"></div>
   </section>
+  
   <footer>
     <p>
       데이터 출처: 수원시 전동보장구 급속충전기 공공데이터
@@ -141,6 +173,7 @@
       방문 전 관리기관에 확인하세요.
     </p>
   </footer>
+  
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="https://unpkg.com/leaflet-rotate@0.6.2/dist/leaflet-rotate.js"></script>
