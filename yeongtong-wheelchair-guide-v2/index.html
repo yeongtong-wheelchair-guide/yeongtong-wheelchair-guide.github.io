@@ -24,9 +24,8 @@
     <div class="header-tag">YEONGTONG GUIDE</div>
   </div>
 </header>
-
+<br>
 <main>
-  <!-- 반응형 Hero 이미지 슬라이더 -->
   <section class="hero-slider">
     <div class="hero-slides">
       <!-- 카드 1: 서비스 소개 -->
@@ -77,7 +76,7 @@
 
   <script>
     const heroSlides = document.querySelector(".hero-slides");
-    const heroDots = document.querySelectorAll(".hero-dots span");
+    const heroDots = document.querySelectorAll(".hero-dots button");
     function updateHeroDots() {
       const slideWidth = heroSlides.clientWidth;
       if (!slideWidth) return;
@@ -90,6 +89,14 @@
     }
     heroSlides.addEventListener("scroll", updateHeroDots);
     window.addEventListener("resize", updateHeroDots);
+    heroDots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        heroSlides.scrollTo({
+          left: index * heroSlides.clientWidth,
+          behavior: "smooth"
+        });
+      });
+    });
     updateHeroDots();
   </script>
   
