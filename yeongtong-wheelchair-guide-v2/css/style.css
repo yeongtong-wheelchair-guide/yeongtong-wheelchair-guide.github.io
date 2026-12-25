@@ -727,6 +727,9 @@ footer p {
   }
   .section-caption {
     font-size: 10px;
+    margin-bottom: 0;
+    align-self: flex-end;
+    line-height: 1.2;
   }
   .station-card {
     padding: 13px !important;
